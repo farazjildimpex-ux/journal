@@ -809,3 +809,9 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - Journal (phone): month cells fixed at 58px (`--cw`); kinds box removed (JF always ''); open follow-up in Journal rows is an icon-only red flag `.m9tg.rd.m9fg`.
 - Quantity fields: the textarea holds the number, sized to its text (`quFit`, canvas measure), inside `div.qul` with the unit button `.qu` right after it; `data-unit` holds the unit; a unit typed at the end moves into the button on leaving; a unit inside the text (1 skin each) stays in the text. `collect()` saves `qtyFix(number, unit)`.
 - QC: signature tiles show name and role, not the image. PDF title: 40pt above, 20pt letter-spaced, rule 11pt below the baseline, 50pt to the table.
+
+## v105
+- Orderbook: `obOpen` starts true on every screen.
+- Payments: `payExpHTML` shows the date and the reason only (no day counts).
+- Pending: new start `settled` (invoices of the contract paid in full by all payments, or `payment_settled_at` set); the default debit-note rule now starts from it (was `payment`). Saved rule lists keep what they say.
+- Verification of deploys should fetch a small file (sw.js), not app.html: pg_net keeps response bodies in net._http_response (cleared after 3 days by outreach-cron-cleanup).
