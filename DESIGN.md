@@ -804,3 +804,8 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - `qtyFix(v,unit)`: no unit → append unit (default SQFT); SQFT/SQM/PCS spellings normalised (sq ft, sq.ft, sft, sqm, m2, pc, pcs, pes); other units (skins, kgs, pairs …) kept as written; the same unit twice keeps one; text with no digit left alone. `qtyShow` = display with SQFT default; stored data is not rewritten until saved.
 - Edit: every `textarea[data-ek="quantity"]` (contract and letter lines, debit note) gets a unit chip `.qu` (MutationObserver), cycling SQFT → SQM → PCS; chosen unit kept in `data-unit` for an empty field; applied on focusout and in `collect()`.
 - Shown with units: contract/letter detail lines, debit note detail, contract/letter PDF tables (preview and file), debit note sentence, invoice detail lines and totals and the invoice form (`qcUnit` of the contract). Debit note picked from an invoice uses the contract's unit. Reports keep plain numbers.
+
+## v104
+- Journal (phone): month cells fixed at 58px (`--cw`); kinds box removed (JF always ''); open follow-up in Journal rows is an icon-only red flag `.m9tg.rd.m9fg`.
+- Quantity fields: the textarea holds the number, sized to its text (`quFit`, canvas measure), inside `div.qul` with the unit button `.qu` right after it; `data-unit` holds the unit; a unit typed at the end moves into the button on leaving; a unit inside the text (1 skin each) stays in the text. `collect()` saves `qtyFix(number, unit)`.
+- QC: signature tiles show name and role, not the image. PDF title: 40pt above, 20pt letter-spaced, rule 11pt below the baseline, 50pt to the table.
