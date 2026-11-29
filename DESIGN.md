@@ -823,3 +823,7 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 
 ## v107
 - Scroll bars hidden app-wide (`scrollbar-width:none` and `::-webkit-scrollbar{display:none}` on every element); scrolling unchanged.
+
+## v108
+- Scrollbar hiding uses !important (class rules such as `.dsc{scrollbar-width:thin}` had won over `*`).
+- Drift: 42px/s down, 160px/s up, eased over the first and last 60px; fractional position kept, the sub-pixel remainder shown by `--asy` (translate3d on the children of `.asx`), reset while the mouse is over the list.
