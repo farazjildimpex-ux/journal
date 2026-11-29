@@ -776,3 +776,13 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
   List-Unsubscribe), sends it and appends it to the Sent folder (`\Seen`); the scheduler's sends use
   it too. `att` returns one attachment (up to 3.5 MB) read from the mailbox. Schema:
   `supabase-mail.sql`. Test: `v17/mail.py` (51, phone and computer).
+
+## v100 — Orderbook and Pending in Home's language (phone)
+- Week strip pill: no shadow.
+- Home lists today plus the three days before (`lo=mAdd(T,-3)`); footer "Home shows today and the 3 days before".
+- Shared pane class `m9x` (with `m9`): header `.m9h` with `.m9hd` (big accent numeral `.m9n` + title + line `.m9m`), round button on the right.
+- `.m9sg` strip: grid of `--n` buttons `.m9sb` (small name over number) with sliding solid pill `.m9sp` (`--mwi` index, no shadow). Used for Orderbook types (#mseg) and Pending kinds (#ppsg, Late added when anything is late).
+- Orderbook stages: `.m9k.m9ok` box with `.m9st` (#mobs) 4 cells and a white thumb (`.m9sp`, `.off` when none chosen); `.m9fl` tick toggles for Open only / Overdue.
+- Lists: month (Orderbook) or kind (Pending) as `.m9sh` heading 21/800 with `.m9q` count over `.m9l` soft panel (#F7F8FA, radius 18), rows flat with hairlines. Due dates as `.m9tg`-style tags (amber soon, red overdue `.ddl.od`, grey far).
+- Motion: `m9Snap(sel)` before a filter change records pills, header number and a copy of the list; `m9Anim(snap,dir)` slides pills from the old place, rolls the number, fades the copy out (110 ms) and brings the new list in on a shared axis (horizontal by strip direction, vertical for stage/toggle changes). Reduced motion skips it.
+- Pending Done/Undo: row folds (230 ms) before the tick, then the moved row rises in.
