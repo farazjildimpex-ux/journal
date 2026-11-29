@@ -820,3 +820,6 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - Mail (computer): `.mxw.mx3` grid 216px folders (`.mxnav`: Write, `.mxfo` folders with counts, inbox filters `.mxfss` nested under Inbox, tap again to clear) | 320–400px list (`.mxlh` title + refresh, search) | reading pane (max 920px). Action buttons 32px. Phone unchanged.
 - Home (computer): `AS` drifts `#lst` and `#pal` down at 16px/s after 4s quiet, pauses 2.5s at the end, back up at 70px/s, waits 5s at the top. Holds under the mouse (3s after leaving), 6s after the user's own scroll, while a sheet is open, when hidden, with reduced motion, off Home, and on phones.
 - Phone page order `MPG=[1,0,5,3,6]`: Journal, Home, Pending, Orderbook, More.
+
+## v107
+- Scroll bars hidden app-wide (`scrollbar-width:none` and `::-webkit-scrollbar{display:none}` on every element); scrolling unchanged.
