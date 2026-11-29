@@ -799,3 +799,8 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - Allowance: on 402 the newest `available` numbers are still sent, the rest say so; `push_prefs.track_full_at` stops new requests for 24 h.
 - App: `trkLoad()` (5-min throttle, from hbLoad and detail) fills `TRK`; `trkLine()` under the AWB in invoices and on a letter's Shipping page; Settings › Notifications › Shipments toggle.
 - Airline sites (Qatar reCAPTCHA, Cathay, Emirates) are not read directly; only through the tracking service.
+
+## v103 — Quantity units
+- `qtyFix(v,unit)`: no unit → append unit (default SQFT); SQFT/SQM/PCS spellings normalised (sq ft, sq.ft, sft, sqm, m2, pc, pcs, pes); other units (skins, kgs, pairs …) kept as written; the same unit twice keeps one; text with no digit left alone. `qtyShow` = display with SQFT default; stored data is not rewritten until saved.
+- Edit: every `textarea[data-ek="quantity"]` (contract and letter lines, debit note) gets a unit chip `.qu` (MutationObserver), cycling SQFT → SQM → PCS; chosen unit kept in `data-unit` for an empty field; applied on focusout and in `collect()`.
+- Shown with units: contract/letter detail lines, debit note detail, contract/letter PDF tables (preview and file), debit note sentence, invoice detail lines and totals and the invoice form (`qcUnit` of the contract). Debit note picked from an invoice uses the contract's unit. Reports keep plain numbers.
