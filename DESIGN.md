@@ -815,3 +815,8 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - Payments: `payExpHTML` shows the date and the reason only (no day counts).
 - Pending: new start `settled` (invoices of the contract paid in full by all payments, or `payment_settled_at` set); the default debit-note rule now starts from it (was `payment`). Saved rule lists keep what they say.
 - Verification of deploys should fetch a small file (sw.js), not app.html: pg_net keeps response bodies in net._http_response (cleared after 3 days by outreach-cron-cleanup).
+
+## v106
+- Mail (computer): `.mxw.mx3` grid 216px folders (`.mxnav`: Write, `.mxfo` folders with counts, inbox filters `.mxfss` nested under Inbox, tap again to clear) | 320–400px list (`.mxlh` title + refresh, search) | reading pane (max 920px). Action buttons 32px. Phone unchanged.
+- Home (computer): `AS` drifts `#lst` and `#pal` down at 16px/s after 4s quiet, pauses 2.5s at the end, back up at 70px/s, waits 5s at the top. Holds under the mouse (3s after leaving), 6s after the user's own scroll, while a sheet is open, when hidden, with reduced motion, off Home, and on phones.
+- Phone page order `MPG=[1,0,5,3,6]`: Journal, Home, Pending, Orderbook, More.
