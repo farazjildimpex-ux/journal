@@ -827,3 +827,7 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 ## v108
 - Scrollbar hiding uses !important (class rules such as `.dsc{scrollbar-width:thin}` had won over `*`).
 - Drift: 42px/s down, 160px/s up, eased over the first and last 60px; fractional position kept, the sub-pixel remainder shown by `--asy` (translate3d on the children of `.asx`), reset while the mouse is over the list.
+
+## v109 — sharper on the phone
+- No permanent `will-change:transform` on `.pane`/`.sheet` (a page-tall GPU layer is rasterised at reduced quality on phones, softening text).
+- Phone font is the system font (SF Pro / Roboto) via `--f`; ink `#0B0C0F`, secondary `#26282E`, muted `#5B606A`; default font smoothing.
