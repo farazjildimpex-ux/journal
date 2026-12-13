@@ -897,3 +897,6 @@ Stitch screenshots element by element:
   "Supplier to Buyer · date" subtitle, mono values for numbers
   (`kv`/`fld`/`grid` `mv` class), overdue Delivery date in red.
 - Month sheet: sage-deep calendar card, white selected day, teal today.
+
+## v112 — corrections from data-rich review (phone only)
+Re-verified every phone screen with realistic data loaded (the v111 checks ran on empty states, which hid cards that only appear with data). Corrections: buyers country view hides the legacy header block, outreach strip and duplicate label, and gains a Countries link in the mono label row; mail drops the sheet subtitle and folder counts on phone and gets square underlines; clients day heads use the mono label style; worksheets drop the duplicate chevron and the techy A1 range, singularize rows, and use text Copy/Delete; reports financial card always renders both cells; invoice mail cards lose the double border and gain contract-number pill and currency fallbacks; home follow-up meta shows the date plus a doc ref only; settings header shows the version in mono. Desktop unchanged.
