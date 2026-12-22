@@ -831,3 +831,10 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 ## v109 — sharper on the phone
 - No permanent `will-change:transform` on `.pane`/`.sheet` (a page-tall GPU layer is rasterised at reduced quality on phones, softening text).
 - Phone font is the system font (SF Pro / Roboto) via `--f`; ink `#0B0C0F`, secondary `#26282E`, muted `#5B606A`; default font smoothing.
+
+## v111 — phone Home, Faraz iteration 2
+- Home starts with the weekday and date, then a personal greeting, a short due summary and a compact **Add note** button. No company wordmark, week strip or status tiles.
+- Show all open follow-ups as one simple, divided list. Use an active reminder date for its due label; when no date is set, label it **Open**. Keep the row tappable for follow-up actions.
+- Show today's journal entries as untimed title-and-detail rows. Keep the Journal link beside the section heading.
+- The phone navbar floats as a translucent pill with visible labels in this order: Journal, Home, Pending, Orders, More. Desktop Home stays as it is.
+- Home-only colour tokens: `--mhi-paper #F7F8F5`, `--mhi-ink #14271F`, `--mhi-muted #68736D`, `--mhi-line #E0E7E1`, `--mhi-forest #12604B`, `--mhi-wash #EAF1EB`, `--mhi-outline #B9CBBF`, `--mhi-due #8B5A0B`, `--mhi-due-bg #F4EAD6`.
