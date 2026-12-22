@@ -36,7 +36,7 @@ W.__bfx={busy(){return FX&&FX.b&&FX.b.isConnected&&FX.b.closest('#sheet')&&(FX.s
 </script>
 
 <script>try{if(innerWidth<900)document.documentElement.classList.add('phx');var __t=localStorage.getItem('theme');if(__t==='dark'&&innerWidth>=900){document.documentElement.setAttribute('data-theme','dark');var __m=document.querySelector('meta[name=theme-color]');if(__m)__m.setAttribute('content','#0D0F14')}}catch(e){}</script>
-<script>try{if(innerWidth<900){var __v=localStorage.getItem('accv');if(!__v&&localStorage.getItem('acc')==='Blue')__v='#2F6BFF,#E9EFFF,#1F4FD8';if(__v){var __p=__v.split(','),__s=document.documentElement.style;if(__p.length==3){__s.setProperty('--acc',__p[0]);__s.setProperty('--acct',__p[1]);__s.setProperty('--acci',__p[2])}}var __tc=document.querySelector('meta[name=theme-color]');if(__tc)__tc.setAttribute('content','#FFFFFF')}}catch(e){}</script>
+<script>try{if(innerWidth<900){var __v=localStorage.getItem('accv');if(__v){var __p=__v.split(','),__s=document.documentElement.style;if(__p.length==3){__s.setProperty('--acc',__p[0]);__s.setProperty('--acct',__p[1]);__s.setProperty('--acci',__p[2])}}var __tc=document.querySelector('meta[name=theme-color]');if(__tc)__tc.setAttribute('content','#F4F5FF')}}catch(e){}</script>
 <script>try{var __f=localStorage.getItem('fs');if(__f)document.documentElement.style.setProperty('--fs',__f)}catch(e){}</script>
 <style>:root{--sp-2:2px;--sp-4:4px;--sp-6:6px;--sp-8:8px;--sp-12:12px;--sp-16:16px;--sp-20:20px;--sp-24:24px;--fs-11:11px;--fs-12:12px;--fs-13:13px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-22:22px;}
 
@@ -5364,17 +5364,13 @@ function m9Anim(s,dir){if(!s||!s.P.isConnected)return;const P=s.P,EZ='cubic-bezi
  nb.animate([{opacity:0,transform:dir?`translateX(${dir*48}px)`:'translateY(14px)'},{opacity:0,offset:.3},{opacity:1,transform:'none'}],{duration:330,easing:EZ})}
 /* More */
 function mMore(f){if(!FIC.mx)FIC.mx='<svg class="fi" viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="20" rx="4" fill="var(--acc)"/><path d="M2.5 15h6.2l1.8 3h7l1.8-3h6.2" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M9 9.5h10" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/></svg>';const v=$('#view'),n=(CB||[]).length,ml=MAIL.n||0,rp=mReplies(),co=(COMP||[])[0],em=(()=>{try{return userEmail()||''}catch(e){return''}})(),
- T=(a,ic,t,x,bd)=>`<button class="mmt" ${a}>${FIC[ic]}${bd?`<em class="mbb">${bd}</em>`:''}<b>${t}</b><small>${x}</small></button>`,
- inst=isStandalone()?'':BIP?`<button class="mrow" data-minst><i>${mI('dl')}</i><span>Install the app<small>Opens full screen from your home screen</small></span>${mI('chev')}</button>`:isIOS()?`<button class="mrow" data-mios><i>${mI('share')}</i><span>Add to Home Screen<small>Use it like an app on your iPhone</small></span>${mI('chev')}</button>`:'';
+  T=(a,ic,t,x,bd)=>`<button class="mmt" ${a}>${FIC[ic]}${bd?`<em class="mbb">${bd}</em>`:''}<b>${t}</b><small>${x}</small></button>`,
+  inst=isStandalone()?'':BIP?`<button class="mrow" data-minst><i>${mI('dl')}</i><span>Install the app<small>Opens full screen from your home screen</small></span>${mI('chev')}</button>`:isIOS()?`<button class="mrow" data-mios><i>${mI('share')}</i><span>Add to Home Screen<small>Use it like an app on your iPhone</small></span>${mI('chev')}</button>`:'';
  if(!CB||!COMP)Promise.all([CB?0:loadCB(),COMP?0:loadCO()]).then(()=>{if(tab==6&&innerWidth<900&&$('#view .mm'))render(1)});
- if(PH()){const row=(a,t,sub,count)=>`<button class="mhi-menu-row" ${a}><span class="mhi-menu-copy"><b>${t}</b><small>${sub}</small></span><span class="mhi-menu-end">${count?`<em>${count}</em>`:''}${mI('chev')}</span></button>`,group=(t,rows)=>`<section class="mhi-menu-section"><h2>${t}</h2><div class="mhi-menulist">${rows}</div></section>`;
-  v.innerHTML=`<div class="pane mm mhi mhi-page ${f?'':'na'}"><div class="mhi-page-head"><h1>More</h1><p>People, messages and tools</p></div>
-  ${group('Messages and people',row('data-ouinb','Mail','Inbox, drafts and sent mail',mxUn())+row('data-t="4"','Buyers','Research and outreach',rp)+row('data-sv="contacts"','Contacts','Phone, email and company details',n))}
-  ${group('Tools',row('data-sv="mail"','Invoice mail','Review documents from Gmail',ml)+row('data-sv="reports"','Reports','Contracts, invoices and totals',0)+row('data-sv="sheets"','Worksheets','Calculations and saved sheets',0))}
-  ${group('App',row('data-settings','Settings','Company and app preferences',0)+(inst?`<div class="mhi-menu-native">${inst}</div>`:'')+`<button class="mhi-menu-row mhi-logout" data-out><span class="mhi-menu-copy"><b>Log out</b></span><span class="mhi-menu-end">${mI('chev')}</span></button>`)}</div>`;return}
  v.innerHTML=`<div class="pane mm ${f?'':'na'}">${mHead('More','','')}
  <div class="mmg">${T('data-ouinb','mx','Mail',mxUn()?mxUn()+' unread':'Inbox, drafts, sent',mxUn())}${T('data-t="4"','buy','Buyers','LWG and outreach',rp)}${T('data-sv="contacts"','con','Contacts',n?n+' companies':'Phone, email, logo')}${T('data-sv="reports"','rep','Reports','By period')}${T('data-sv="sheets"','ws','Worksheets','Calculations')}${T('data-sv="mail"','ml','Invoice mail',ml?ml+' to approve':'From Gmail',ml)}${T('data-settings','set','Settings','Company, rules')}</div>
- <div class="mlist">${inst}<button class="mrow red" data-out><i>${mI('out')}</i><span>Log out</span></button></div><p class="mver">Journal · version ${APP_LOG[0][0]}</p></div>`}
+ <div class="mlist">${inst}<button class="mrow red" data-out><i>${mI('out')}</i><span>Log out</span></button></div>
+ <p class="mver">Journal · version ${APP_LOG[0][0]}</p></div>`}
 function mNew(){newPicker()}
 async function mInstall(){if(!BIP)return mIosHelp();BIP.prompt();try{const r=await BIP.userChoice;if(r&&r.outcome=='accepted')toast('Installing…')}catch(e){}BIP=null;if(tab==6)render(1)}
 function mIosHelp(){open(`<div class="th-h"><div style="flex:1"><h2>Add to Home Screen</h2><p>Three taps in Safari</p></div><button class="x" data-close aria-label="Close">✕</button></div><div class="mios"><div class="mio"><i>1</i><span>Open this page in <b>Safari</b>.</span></div><div class="mio"><i>2</i><span>Tap the <b>Share</b> button ${mI('share')} at the bottom.</span></div><div class="mio"><i>3</i><span>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</span></div><p class="fbpt">Journal then opens full screen, like any other app.</p></div>`,'mnew')}
@@ -6484,10 +6480,10 @@ function perfBlock(){const o=[['auto','Auto'],['lite','Reduced'],['full','Full']
 function setFS(v){document.documentElement.style.setProperty('--fs',v);try{localStorage.setItem('fs',v)}catch(e){}}
 function tsBlock(){const c=TSORT,cur=(TSO.find(o=>o[1]==c)||TSO[0])[0];return `<section class="ds fsz tsc"><button class="tsh" data-tsx aria-label="About Today page order"><span><span class="tsl">Today page order</span><em>${cur}</em></span><i class="chv"></i></button><div class="fsr">${TSO.map(o=>`<button class="fso${o[1]==c?' on':''}" data-ts="${o[1]}">${o[0]}</button>`).join('')}</div><div class="tsx"><div><p class="fsh"><b>Follow-ups</b> shows follow-ups above today’s entries. <b>Today</b> shows today first.</p></div></div></section>`}
 /* app colour on the phone: buttons, links and the current page; status colours never change */
-const ACP=[['Forest','#12604B','#EAF1EB','#0D513F'],['Blue','#2F6BFF','#E9EFFF','#1F4FD8'],['Indigo','#4F46E5','#ECEBFD','#3A32C4'],['Violet','#7C3AED','#F2EBFE','#5F25C9'],['Teal','#0E9384','#E1F5F2','#0A6E63'],['Graphite','#1F2937','#E9ECF1','#111827']];
-function acGet(){try{return localStorage.getItem('acc')||'Forest'}catch(e){return'Forest'}}
-function acSet(n){const a=ACP.find(x=>x[0]==n)||ACP[0],st=document.documentElement.style;if(a[0]=='Forest')['--acc','--acct','--acci'].forEach(k=>st.removeProperty(k));else{st.setProperty('--acc',a[1]);st.setProperty('--acct',a[2]);st.setProperty('--acci',a[3])}
- try{localStorage.setItem('acc',a[0]);if(a[0]=='Forest')localStorage.removeItem('accv');else localStorage.setItem('accv',a.slice(1).join(','))}catch(e){}}
+const ACP=[['Blue','#2F6BFF','#E9EFFF','#1F4FD8'],['Indigo','#4F46E5','#ECEBFD','#3A32C4'],['Violet','#7C3AED','#F2EBFE','#5F25C9'],['Teal','#0E9384','#E1F5F2','#0A6E63'],['Graphite','#1F2937','#E9ECF1','#111827']];
+function acGet(){try{return localStorage.getItem('acc')||'Blue'}catch(e){return'Blue'}}
+function acSet(n){const a=ACP.find(x=>x[0]==n)||ACP[0],st=document.documentElement.style;if(a[0]=='Blue')['--acc','--acct','--acci'].forEach(k=>st.removeProperty(k));else{st.setProperty('--acc',a[1]);st.setProperty('--acct',a[2]);st.setProperty('--acci',a[3])}
+ try{localStorage.setItem('acc',a[0]);if(a[0]=='Blue')localStorage.removeItem('accv');else localStorage.setItem('accv',a.slice(1).join(','))}catch(e){}}
 function acBlock(){if(!PH())return'';const c=acGet();return `<section class="ds fsz"><h5>App colour</h5><div class="acw">${ACP.map(a=>`<button data-acc="${a[0]}" class="${a[0]==c?'on':''}" style="--sw:${a[1]}" aria-pressed="${a[0]==c}"><i></i><span>${a[0]}</span></button>`).join('')}</div><p class="fsh">Buttons, links, the + buttons and the current page use this colour. Status colours (issued, inspected, completed, overdue) stay the same.</p></section>`}
 function fsBlock(){const c=getFS();return `<section class="ds fsz"><h5>Text size</h5><div class="fsr">${FSO.map(o=>`<button class="fso${o[1]==c?' on':''}" data-fs="${o[1]}">${o[0]}</button>`).join('')}</div><p class="fsh">Applies to the whole app and is remembered on this device.</p></section>`}
 
@@ -6527,6 +6523,7 @@ async function doRestore(file){let o;try{o=JSON.parse(await file.text())}catch(e
  bkSt(bad.length?'Restored '+ok+' records. Problems: '+bad.join(' | '):'Restored '+ok+' records. Reloading…');if(!bad.length)setTimeout(()=>location.reload(),1200)}
 
 const APP_LOG=[
+['113','21 Dec 2026',['The mobile redesign is scoped back to Home. The approved white Home page keeps its bold Faraz greeting, simple notes and follow-ups, and floating labeled navigation without count badges. Other mobile pages return to their previous design.']],
 ['112','21 Dec 2026',['Mobile pages now share the Home design: white backgrounds, clear bold headings, forest green controls, calmer dividers, and simpler grouped lists. More is rebuilt as a clean list. The floating bottom navigation keeps its five labels and has no count badges. Desktop is unchanged.']],
 ['111','21 Dec 2026',['Phone Home starts with the date, greets Faraz, adds a compact Add note button, and shows open follow-ups and untimed journal notes in simple lists. The floating phone navigation shows labels. Desktop Home is unchanged.']],
 ['110','15 Dec 2026',['The phone bottom bar now floats: a rounded translucent pill with a soft blur and shadow, like the Instagram tab bar, instead of a strip pinned to the bottom edge. Tapping a page still slides the bar away. The computer view is unchanged.']],
@@ -7751,13 +7748,9 @@ html.phx .mbar.mhi-nav .mbi.on svg{box-sizing:content-box;padding:4px;border-rad
 html.phx .mbar.mhi-nav .mbi:active svg,html.phx .mbar.mhi-nav .mbi.on:active svg{transform:scale(.95)}
 html.phx .mbar.mhi-nav .mbb{top:4px;left:calc(50% + 8px);right:auto}
 
-/* v112 — shared, quiet mobile system */
-html.phx{--mhi-paper:#FFFFFF;--mhi-ink:#151916;--mhi-muted:#69736D;--mhi-line:#E6EAE7;--mhi-forest:var(--acc);--mhi-wash:var(--acct);--mhi-outline:#C4D1C8;--mhi-due:#8B5A0B;--mhi-due-bg:#F5EBD8;--acc:#12604B;--acct:#EAF1EB;--acci:#0D513F;--pb:#FFFFFF;--pg:#FFFFFF;--ps:#FFFFFF;--pk:#151916;--pk2:#424B45;--pm:#69736D;--pm2:#98A19B;--pl:#E6EAE7;--pl2:#DCE3DE;--pe:#E8ECE9;--pr:16px;--ink:#151916;--ink2:#424B45;--ink3:#69736D;--mute:#69736D;--line:#E6EAE7;--panel:#FFFFFF;--page:#FFFFFF;--edge:#E6EAE7;--blue:var(--acc);--bl:var(--acct)}
-html.phx,html.phx body{background:#FFFFFF;color:#151916}
-html.phx #view>.pane{background:#FFFFFF;color:#151916}
-html.phx .pane.mh{background:#FFFFFF;background-image:none}
-html.phx .pane.mhi{background:#FFFFFF;color:var(--mhi-ink)}
-html.phx .pane:not(.mh){padding-top:calc(env(safe-area-inset-top,0px) + 17px)}
+/* v113 — keep the approved Home look; other pages retain their previous design */
+html.phx{--mhi-paper:#FFFFFF;--mhi-ink:#151916;--mhi-muted:#69736D;--mhi-line:#E6EAE7;--mhi-forest:#12604B;--mhi-wash:#EAF1EB;--mhi-outline:#C4D1C8;--mhi-due:#8B5A0B;--mhi-due-bg:#F5EBD8}
+html.phx .pane.mh,html.phx .pane.mhi{background:#FFFFFF;background-image:none;color:var(--mhi-ink)}
 html.phx .mhi-head{margin-bottom:24px}
 html.phx .mhi-date{color:var(--mhi-ink);font-size:12px;letter-spacing:.035em}
 html.phx .mhi-date svg{color:var(--mhi-muted)}
@@ -7779,94 +7772,6 @@ html.phx .mhi-due.now{background:var(--mhi-due-bg);color:var(--mhi-due)}
 html.phx .mbar.mhi-nav{background:rgba(255,255,255,.88);border-color:rgba(21,25,22,.08);box-shadow:0 10px 30px -13px rgba(21,25,22,.24),0 2px 8px rgba(21,25,22,.06);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
 html.phx .mbar.mhi-nav .mbi.on{color:var(--mhi-forest)}
 html.phx .mbar.mhi-nav .mbi.on svg{background:color-mix(in srgb,var(--mhi-forest) 11%,white)}
-html.phx .mbar.mhi-nav .mbb{box-shadow:0 0 0 2px rgba(255,255,255,.92)}
 html.phx .mbar.mhi-nav .mbb{display:none}
-/* Shared page title and compact header */
-html.phx .pane:not(.mh) .mhd1{align-items:center;margin:5px 0 20px;min-height:40px}
-html.phx .pane:not(.mh) .mhd1 h1{font-size:29px;font-weight:800;line-height:1.08;letter-spacing:-.045em;color:#151916}
-html.phx .pane:not(.mh) .mgr{margin:2px 0 18px;gap:8px}
-html.phx .pane:not(.mh) .mgr.m9h .m9t{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.04em;color:#151916}
-html.phx .pane:not(.mh) .mgr.m9h .m9n{display:none}
-html.phx .pane:not(.mh) .m9w{gap:3px}
-html.phx .pane:not(.mh) .m9w>span:first-child{font-size:24px;font-weight:800;line-height:1.1;letter-spacing:-.04em;color:#151916}
-html.phx .pane:not(.mh) .m9w .m9m{font-size:12px;font-weight:500;color:#77817A;letter-spacing:0}
-html.phx .pane:not(.mh) .m9h .m9s{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#151916}
-html.phx .pane:not(.mh) .m9h .m9s:active{background:#F1F4F1}
-html.phx .pane:not(.mh) .mhd1 h1,html.phx .pane:not(.mh) .mtl h1{white-space:normal;overflow:visible;text-overflow:clip}
-html.phx .pane:not(.mh) .m9sh{margin:22px 0 7px}
-html.phx .pane:not(.mh) .m9sh h2{font-size:18px;font-weight:750;letter-spacing:-.03em;color:#151916}
-html.phx .pane:not(.mh) .m9sh>span{font-size:12px;color:#78827B;font-weight:500}
-/* Filters */
-html.phx .pane:not(.mh) .m9sg{gap:7px;margin:9px 0 14px;padding:0;overflow-x:auto;background:transparent;border:0}
-html.phx .pane:not(.mh) .m9sg .m9sp{display:none}
-html.phx .pane:not(.mh) .m9sb{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:36px;padding:0 13px;border:1px solid #E3E8E4;border-radius:999px;background:#FFFFFF;color:#505A53;font-size:12px;font-weight:600;white-space:nowrap}
-html.phx .pane:not(.mh) .m9sb b{font-size:11px;font-weight:650;opacity:.8}
-html.phx .pane:not(.mh) .m9sb.on{background:var(--mhi-forest);border-color:var(--mhi-forest);color:#FFFFFF}
-html.phx .pane:not(.mh) .chs .ch{height:36px;border-radius:999px;border-color:#E3E8E4;background:#FFFFFF;color:#505A53;font-size:12.5px;font-weight:600}
-html.phx .pane:not(.mh) .chs .ch.on{background:var(--mhi-forest);border-color:var(--mhi-forest);color:#FFFFFF}
-html.phx .pane:not(.mh) .fsr,html.phx .pane:not(.mh) .pfr{background:#F5F7F5;border:0;border-radius:12px}
-html.phx .pane:not(.mh) .fsr button.on,html.phx .pane:not(.mh) .pfr button.on{background:#FFFFFF;color:var(--mhi-forest);box-shadow:0 1px 3px rgba(20,30,22,.1)}
-/* Flat lists and quiet dividers */
-html.phx .pane:not(.mh) .m9l,html.phx .pane:not(.mh) .m9lo,html.phx .pane:not(.mh) .mjdp{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-html.phx .pane:not(.mh) .m9l>.mob,html.phx .pane:not(.mh) .m9lo>.mob,html.phx .pane:not(.mh) .m9l>.mpa.m9pa{padding:14px 0;border-bottom:1px solid #E8ECE9}
-html.phx .pane:not(.mh) .mjdp .mli,html.phx .pane:not(.mh) .m9l .mli{padding:13px 0;border:0;border-bottom:1px solid #E8ECE9;border-radius:0;background:transparent;box-shadow:none}
-html.phx .pane:not(.mh) .mjdp .mli h3,html.phx .pane:not(.mh) .m9l .mli h3{font-size:15px;font-weight:700;color:#151916}
-html.phx .pane:not(.mh) .m9l>.mpa.m9pa{gap:11px;background:transparent}
-html.phx .pane:not(.mh) .m9pa .mpi{width:32px;height:32px;border-radius:10px;background:#F3F5F3;color:var(--mhi-forest)}
-html.phx .pane:not(.mh) .m9pa .mpat .mpkk{color:#7B857E;font-size:11px;font-weight:650;letter-spacing:.025em}
-html.phx .pane:not(.mh) .m9pa .mpat .pt1{font-size:15px;font-weight:700;letter-spacing:-.02em;color:#151916}
-html.phx .pane:not(.mh) .mobt .mo1{font-size:15px;font-weight:700;color:#151916}
-html.phx .pane:not(.mh) .mobt .mo2{font-size:13px;color:#4E5952}
-html.phx .pane:not(.mh) .mobt .mo3,html.phx .pane:not(.mh) .mobt .mo5{font-size:11px;color:#78827B}
-html.phx .pane:not(.mh) .m9l .ost{border:0;background:#F2F4F2;box-shadow:none;font-size:11px}
-html.phx .pane:not(.mh) .m9e{background:#FFFFFF;border:1px solid #E8ECE9;border-radius:16px;box-shadow:none;padding:22px 18px}
-/* Shared buttons, inputs and forms */
-html.phx .pane:not(.mh) .btn,html.phx .sheet .btn{min-height:42px;border-radius:12px;background:var(--mhi-forest);border-color:var(--mhi-forest);color:#FFFFFF;font-size:14px;font-weight:700;box-shadow:none}
-html.phx .pane:not(.mh) .btn.ghost,html.phx .sheet .btn.ghost{background:#FFFFFF;border:1px solid #DDE4DF;color:#27332B}
-html.phx .pane:not(.mh) .sbox,html.phx .sheet .sbox,html.phx .pane:not(.mh) .ei,html.phx .sheet .ei{border:1px solid #DFE5E0;border-radius:12px;background:#FFFFFF;color:#151916;box-shadow:none}
-html.phx .pane:not(.mh) .sbox:focus,html.phx .sheet .sbox:focus,html.phx .pane:not(.mh) .ei:focus,html.phx .sheet .ei:focus{outline:2px solid color-mix(in srgb,var(--mhi-forest) 24%,transparent);border-color:var(--mhi-forest)}
-html.phx .pane:not(.mh) .ux-list,html.phx .sheet .ux-list{border:1px solid #E8ECE9;border-radius:16px;background:#FFFFFF;box-shadow:none}
-html.phx .pane:not(.mh) .ux-row,html.phx .sheet .ux-row{min-height:60px;padding:11px 15px;border-top-color:#E9EDE9;background:#FFFFFF}
-html.phx .pane:not(.mh) .ux-tx b,html.phx .sheet .ux-tx b{font-size:14px;font-weight:700;color:#18201A}
-html.phx .pane:not(.mh) .ux-tx small,html.phx .sheet .ux-tx small{font-size:12px;color:#78827B}
-html.phx .pane:not(.mh) .ux-ic,html.phx .sheet .ux-ic{width:30px;height:30px;border-radius:9px;background:#F0F4F1;color:var(--mhi-forest)}
-html.phx .pane:not(.mh) .ds,html.phx .sheet .ds{border:1px solid #E8ECE9;border-radius:16px;background:#FFFFFF;box-shadow:none;padding:15px;margin-bottom:12px}
-html.phx .pane:not(.mh) .ds h5,html.phx .sheet .ds h5{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#77817A}
-html.phx .pane:not(.mh) .kv,html.phx .sheet .kv{border-top-color:#E9EDE9;padding:12px 0}
-html.phx .pane:not(.mh) .kv span,html.phx .sheet .kv span{font-size:12px;color:#77817A}
-html.phx .pane:not(.mh) .kv b,html.phx .sheet .kv b{font-size:14px;font-weight:650;color:#18201A}
-/* Mail, buyers and conversation share the same row rhythm */
-html.phx .sheet .omlist{border:0;border-radius:0;background:transparent;box-shadow:none}
-html.phx .sheet .oml{padding:13px 2px;border-bottom:1px solid #E8ECE9}
-html.phx .sheet .oml+.oml:before{display:none}
-html.phx .sheet .omr b{font-size:14px;font-weight:700;color:#172019}
-html.phx .sheet .oms{font-size:13px;color:#4E5952}
-html.phx .sheet .omp{font-size:12px;color:#77817A}
-html.phx .sheet .card.cvc,html.phx .sheet .ldc,html.phx .sheet .cp-bcard{border:0;border-bottom:1px solid #E7ECE8;border-radius:0;background:transparent;box-shadow:none;padding:14px 0}
-html.phx .sheet .card.cvc h3,html.phx .sheet .ldc h3,html.phx .sheet .cp-bcard h3{font-size:15px;font-weight:700;color:#151916}
-html.phx .sheet .th-h h1,html.phx .sheet .th-h h2{font-size:24px;font-weight:800;letter-spacing:-.04em;color:#151916}
-html.phx .sheet .phb{background:#FFFFFF;border-bottom:1px solid #E8ECE9}
-html.phx .sheet .phb .phm h1,html.phx .sheet .phb .phm h2{font-size:24px;font-weight:800;letter-spacing:-.04em;color:#151916}
-html.phx .pane:not(.mh) .mhi-page-head{margin:4px 0 22px}
-html.phx .pane:not(.mh) .mhi-page-head h1{margin:0;font-size:30px;font-weight:800;line-height:1.08;letter-spacing:-.05em;color:#151916}
-html.phx .pane:not(.mh) .mhi-page-head p{margin:6px 0 0;font-size:13px;color:#78827B}
-html.phx .mhi-menu-section{margin:0 0 22px}
-html.phx .mhi-menu-section h2{margin:0 0 7px;color:#77817A;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
-html.phx .mhi-menulist{border-top:1px solid #E6EAE7}
-html.phx .mhi-menu-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:11px 0;border:0;border-bottom:1px solid #E6EAE7;background:#FFFFFF;color:#151916;text-align:left;font:inherit;cursor:pointer}
-html.phx .mhi-menu-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-html.phx .mhi-menu-copy b{font-size:15px;font-weight:700;letter-spacing:-.015em}
-html.phx .mhi-menu-copy small{font-size:12px;color:#78827B}
-html.phx .mhi-menu-end{display:flex;align-items:center;gap:10px;color:#89938C}
-html.phx .mhi-menu-end svg{width:16px;height:16px}
-html.phx .mhi-menu-end em{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#F0F3F0;color:#3A463E;display:grid;place-items:center;font-size:11px;font-style:normal;font-weight:700}
-html.phx .mhi-menu-row:active{background:#F8FAF8}
-html.phx .mhi-menu-native .mrow{width:100%;min-height:60px;padding:10px 0;border:0;border-bottom:1px solid #E6EAE7;border-radius:0;background:#FFFFFF;box-shadow:none;color:#4B564E;text-align:left}
-html.phx .mhi-menu-native .mrow>i{display:none}
-html.phx .mhi-menu-native .mrow>span{font-size:14px;font-weight:650}
-html.phx .mhi-menu-native .mrow small{font-size:12px;color:#78827B}
-html.phx .mhi-logout .mhi-menu-copy b{color:#8A3B32}
-html.phx .mver{margin:24px 0 4px;text-align:center;color:#8A938D;font-size:11px}
-html.phx :focus-visible{outline:2px solid color-mix(in srgb,var(--mhi-forest) 42%,transparent);outline-offset:2px}
 </style>
 </body></html>

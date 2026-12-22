@@ -845,3 +845,9 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - Home keeps the date-first greeting, Faraz name, untimed journal rows, follow-up list, compact Add note action, and translucent labeled bottom navigation. The greeting uses a heavy weight; page and status bar backgrounds are white.
 - Journal, Orderbook, Pending, More, mail, buyers, contacts, reports, worksheets, invoice mail, settings, conversations, and document views share simpler headers, rounded controls, flat lists, and light dividers. More is a grouped text list with counts and clear destinations.
 - Mobile-only selectors and page markup preserve the desktop layout.
+
+
+## v113 — Home-only mobile correction
+- Keep the approved phone Home style: white canvas, bold Faraz greeting, date-first header, untimed notes, follow-up list, and compact Add note button.
+- Keep the floating labeled bottom navigation and remove its count badges.
+- Restore all other mobile pages to their previous styling and More layout. Desktop remains unchanged.
