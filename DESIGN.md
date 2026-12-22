@@ -836,5 +836,12 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - Home starts with the weekday and date, then a personal greeting, a short due summary and a compact **Add note** button. No company wordmark, week strip or status tiles.
 - Show all open follow-ups as one simple, divided list. Use an active reminder date for its due label; when no date is set, label it **Open**. Keep the row tappable for follow-up actions.
 - Show today's journal entries as untimed title-and-detail rows. Keep the Journal link beside the section heading.
-- The phone navbar floats as a translucent pill with visible labels in this order: Journal, Home, Pending, Orders, More. Desktop Home stays as it is.
+- The phone navbar floats as a translucent pill with visible labels in this order: Journal, Home, Pending, Orders, More. It has no count badges. Desktop Home stays as it is.
 - Home-only colour tokens: `--mhi-paper #F7F8F5`, `--mhi-ink #14271F`, `--mhi-muted #68736D`, `--mhi-line #E0E7E1`, `--mhi-forest #12604B`, `--mhi-wash #EAF1EB`, `--mhi-outline #B9CBBF`, `--mhi-due #8B5A0B`, `--mhi-due-bg #F4EAD6`.
+
+
+## v112 — unified mobile redesign
+- Mobile pages use the same white canvas, dark ink, forest accent, restrained status colors, and compact sans-serif hierarchy as the approved Faraz Home direction. Existing user-selected accent colors continue to apply.
+- Home keeps the date-first greeting, Faraz name, untimed journal rows, follow-up list, compact Add note action, and translucent labeled bottom navigation. The greeting uses a heavy weight; page and status bar backgrounds are white.
+- Journal, Orderbook, Pending, More, mail, buyers, contacts, reports, worksheets, invoice mail, settings, conversations, and document views share simpler headers, rounded controls, flat lists, and light dividers. More is a grouped text list with counts and clear destinations.
+- Mobile-only selectors and page markup preserve the desktop layout.
