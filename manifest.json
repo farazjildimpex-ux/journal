@@ -41,6 +41,17 @@
   ],
   "shortcuts": [
     {
+      "name": "Speak a note",
+      "short_name": "Speak",
+      "url": "./app?go=quick#m=1",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "New journal entry",
       "short_name": "New entry",
       "url": "./app?go=new",

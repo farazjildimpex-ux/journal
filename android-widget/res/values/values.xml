@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app">Journal Note</string>
+  <string name="widget">Speak a journal note</string>
+  <string name="note">Note</string>
+  <string name="follow">Follow-up</string>
+  <string name="cd_note">Speak a note</string>
+  <string name="cd_follow">Speak a follow-up</string>
+  <string name="cd_type">Type a note</string>
+  <string name="say_title">Say the title</string>
+  <string name="say_note">Now say the note</string>
+  <color name="blue">#1F6283</color>
+  <color name="tint">#E6F0F4</color>
+  <color name="ink">#13212B</color>
+  <color name="soft">#5F6C75</color>
+</resources>

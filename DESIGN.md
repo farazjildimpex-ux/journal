@@ -878,3 +878,11 @@ The phone app belongs to the same house as the company website. `<style id="quie
 - Changing a swatch lives in Settings, Leather swatches. On a document a tap only shows it large.
 - **Swiping the bottom bar** moves inside the page (`barSubs`, `subStep`): days, months or tabs. The page itself is swiped to change page. On an open document the button bar moves its tabs. New pages with tabs should be added to `BSUB`.
 - No dots under the dates of the week strip.
+
+## v116
+
+- **A picture on a note must be certain** (`syLf`): his own choice (`journal_entries.leather`), a contract number, or a trade colour named in the note. Never guessed from the company or the documents. No company tags.
+- **Two colours**: `qCut` draws a white seam; `qView` shows every colour large with its name and its own Change.
+- **Quick entry** (`qnOpen`): `/app?go=quick#t=title&n=note&f=1`. The words are after `#`, so they are not sent to the server. Used by the Android widget in `android-widget/`.
+- An empty title is written from the note (`qnTitle`). Follow-up on the form is a switch.
+- No delivery reminders in Needs you.
