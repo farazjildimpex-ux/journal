@@ -864,3 +864,17 @@ The phone app belongs to the same house as the company website. `<style id="quie
 - **Home** shows the big date, the week, "Needs you" (`qNeeds`: one list, most urgent first, each thing once), then notes, reminders, follow-ups and three past days.
 - **The + button** sits beside the bar, in the same place on every page (`qAddSync`): a new document on Orders, a new note elsewhere, for the day on screen.
 - Dead ends, tried and dropped: green or sage themes, a black bar and black buttons, one grain for every article, serif titles, a greeting, dots or counts on the bar, a coloured icon for each kind of thing.
+
+## v115: the story (phone)
+
+- **A note carries its leather.** `syLeaf` reads article, surface and colour out of plain text, and borrows from the contract of the same leather. `syLf` falls back on the documents behind the conversation, `syTag` on the company's mark. Pictures sit on the right, so text always starts at the same edge.
+- **People** come from the contact book and his search shortcuts (`syNames`). Names and colours are semibold in the text.
+- **Documents behind a conversation** (`syDocs`): a number in the text, or the same people and the same leather while the contract was running. His own choice (table `story_links`) always wins.
+- **Events** (`syBuild`) are read from the documents. Later edits come from `doc_events`, written by database triggers that can never stop a save.
+- **Storyboard** (`syStory`): notes are white frames, events are tinted tiles two across, a payment is solid blue, the next step is outlined. No side line. A single event is one slim line.
+- **Orders**: article and colour first, then the parties, the number last. Status is a coloured label with a progress line, always 104 px wide.
+- **No day counts** anywhere: Late, or the date.
+- Buttons under a note have a word under each icon and equal widths.
+- Changing a swatch lives in Settings, Leather swatches. On a document a tap only shows it large.
+- **Swiping the bottom bar** moves inside the page (`barSubs`, `subStep`): days, months or tabs. The page itself is swiped to change page. On an open document the button bar moves its tabs. New pages with tabs should be added to `BSUB`.
+- No dots under the dates of the week strip.

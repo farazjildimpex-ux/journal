@@ -3161,7 +3161,7 @@ const j=v=>Array.isArray(v)?v.filter(Boolean).join(', '):v||'',hayF=r=>Object.va
  nn=x=>+((String(x||'').match(/(\d+)\D*$/)||[0,0])[1]);
 const earliestDel=r=>[nd(r.delivery_date,''),parseDelivDate(Array.isArray(r.delivery_schedule)?r.delivery_schedule.join('\n'):String(r.delivery_schedule||''))].filter(Boolean).sort()[0]||'';
 const mC=r=>({k:'contract',tb:'contracts',id:r.id,no:r.contract_no,party:r.supplier_name,buyer:r.buyer_name||'',line:[r.article,j(r.color)].filter(Boolean).join(' · ')||r.description||'',cl:uq(r.color||[]),ar:String(r.article||r.description||'').trim(),tx:[r.article,r.description].filter(Boolean).join(' '),ac:[r.article||r.description,j(r.color)].filter(Boolean).join(' · '),st:r.status,t:r.created_at,d:nd(r.contract_date,r.created_at),dd:earliestDel(r),n:nn(r.contract_no),hay:hayF(r)}),
- mL=r=>({k:'letter',tb:'samples',trk:!!String(r.courier_reference||'').trim(),id:r.id,no:r.sample_number,party:r.supplier_name,line:[r.description,r.company_name].filter(Boolean).join(' · '),cl:uq(r.color||[]),ar:String(r.article||r.description||'').trim(),tx:[r.article,r.description].filter(Boolean).join(' '),ac:[r.article||r.description,j(r.color)].filter(Boolean).join(' · '),st:r.status,t:r.created_at,d:nd(r.date,r.created_at),dd:nd(r.due_date,''),n:nn(r.sample_number),hay:hayF(r)}),
+ mL=r=>({k:'letter',tb:'samples',nt:syStrip(r.notes),hc:!!(r.article||(r.color||[]).join('').trim()),trk:!!String(r.courier_reference||'').trim(),id:r.id,no:r.sample_number,party:r.supplier_name,line:[r.description,r.company_name].filter(Boolean).join(' · '),cl:uq(r.color||[]),ar:String(r.article||r.description||'').trim(),tx:[r.article,r.description].filter(Boolean).join(' '),ac:[r.article||r.description,j(r.color)].filter(Boolean).join(' · '),st:r.status,t:r.created_at,d:nd(r.date,r.created_at),dd:nd(r.due_date,''),n:nn(r.sample_number),hay:hayF(r)}),
  mD=r=>({k:'debit',tb:'debit_notes',id:r.id,no:r.debit_note_no,party:r.supplier_name,buyer:r.buyer_name||'',line:[r.contract_no&&'Contract '+r.contract_no,r.buyer_name].filter(Boolean).join(' · '),ac:r.contract_no?'For contract '+r.contract_no:'',st:r.status,t:r.created_at,d:nd(r.debit_note_date,r.created_at),dd:'',n:nn(r.debit_note_no),hay:hayF(r)}),MAP={contract:mC,letter:mL,debit:mD};
 const idle=f=>('requestIdleCallback'in window)?requestIdleCallback(f,{timeout:2000}):setTimeout(f,80);
 let _soc=0;const saveOC=()=>{clearTimeout(_soc);_soc=setTimeout(()=>idle(()=>{try{localStorage.setItem('oc',JSON.stringify(OB))}catch(e){}}),900)};
@@ -3170,7 +3170,7 @@ async function loadOB(){obBusy=true;const q=(t,c)=>sb.from(t).select(c).order('c
  const er=a.error||b.error||c.error;if(er)toast(er.message);
  await new Promise(r=>idle(r));
  buildIMAP(iv&&iv.data);OB=[...(a.data||[]).map(mC),...(b.data||[]).map(mL),...(c.data||[]).map(mD)];saveOC();
- obAt=Date.now();obBusy=false;mChipsPaint();if(!B.classList.contains('so')){if(tab==3)renderOB(1);else if(innerWidth>=900&&$('#dgrid')){obRefresh();if(hasQ()&&$('#sr')&&!$('#sr').hidden)results()}else if(tab==2&&$('#sr'))results();else if(tab==0&&hasQ()&&$('#sr')&&!$('#sr').hidden)results();else if(tab==0&&$('#lst')&&(tdDocs().length!=TDN||tdSig()!=TDSIG))$('#lst').innerHTML=listHTML(0)}}
+ obAt=Date.now();obBusy=false;mChipsPaint();SY.at=0;syPaint();if(!B.classList.contains('so')){if(tab==3)renderOB(1);else if(innerWidth>=900&&$('#dgrid')){obRefresh();if(hasQ()&&$('#sr')&&!$('#sr').hidden)results()}else if(tab==2&&$('#sr'))results();else if(tab==0&&hasQ()&&$('#sr')&&!$('#sr').hidden)results();else if(tab==0&&$('#lst')&&(tdDocs().length!=TDN||tdSig()!=TDSIG))$('#lst').innerHTML=listHTML(0)}}
 let TDQ=0;
 async function loadTodayDocs(){if(obAt||obBusy||Date.now()-TDQ<60000)return;TDQ=Date.now();const d0=new Date();d0.setHours(0,0,0,0);const iso=d0.toISOString(),q=(t,c)=>sb.from(t).select(c).gte('created_at',iso).order('created_at',{ascending:false}).limit(40);
  try{const[a,b,c]=await Promise.all([q('contracts','id,contract_no,contract_date,delivery_date,delivery_schedule,company_name,buyer_name,buyers_reference,supplier_name,description,article,size,substance,color,status,created_at'),q('samples','id,sample_number,date,due_date,company_name,supplier_name,description,article,size,substance,color,notes,courier_provider,courier_reference,status,created_at'),q('debit_notes','id,debit_note_no,debit_note_date,company,supplier_name,buyer_name,contract_no,invoice_no,status,created_at')]);
@@ -3862,7 +3862,7 @@ function fbGroups(rows){const G=[],byDom=new Map(),byKey=new Map(),cust=fbCustom
 const fbN=n=>Number(n).toLocaleString('en-GB');
 const fbRes=g=>FR['d:'+g.dom]||FR['n:'+fbKey(g.rows[0].name)]||null;
 const fbMails=r=>r&&Array.isArray(r.emails)?r.emails:[];
-const UXI={bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',home:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.8c2.1.6 3.5 2.4 3.5 5.2"/>',pen:'<path d="M3 17c3-1 4.5-6 7-6s1 5 4 5 3-3 4-3 2 1 3 1"/><path d="M3 21h18"/>',chart:'<path d="M4 20h16"/><path d="M7 20v-7M12 20V5M17 20v-10"/>',grid:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h16M4 15h16M10 4v16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',inbox:'<path d="M4 13.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5"/><path d="M4 13.5 6.6 6.3A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.3L20 13.5h-4.5l-1.5 2.5h-4L8.5 13.5z"/>',edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',send:'<path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/>',up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',sync:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>',dl:'<path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/>'};
+const UXI={swat:'<path d="M5 4h9v16H5zM14 7.5l4.500 1.500-3.500 10.500H14M8 15.500h3"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',home:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 14.8c2.1.6 3.5 2.4 3.5 5.2"/>',pen:'<path d="M3 17c3-1 4.5-6 7-6s1 5 4 5 3-3 4-3 2 1 3 1"/><path d="M3 21h18"/>',chart:'<path d="M4 20h16"/><path d="M7 20v-7M12 20V5M17 20v-10"/>',grid:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h16M4 15h16M10 4v16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',inbox:'<path d="M4 13.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5"/><path d="M4 13.5 6.6 6.3A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.3L20 13.5h-4.5l-1.5 2.5h-4L8.5 13.5z"/>',edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',send:'<path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/>',up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',sync:'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/>',dl:'<path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/>'};
 const uxSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${UXI[k]||''}</svg>`;
 const UXCHEV='<svg class="ux-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
 const uxInit=t=>esc(String(t||'?').replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?');
@@ -5115,7 +5115,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('change',e=>{const el=e.target;if(!el||(el.id!='frd'&&el.id!='frt'))return;const t=$('#frt');if(el.id=='frd'&&el.value&&t&&!t.value)t.value=remHr();remPaint()});
 /* one journal row on Home and in the Journal: the title, the first line of the note, then small tags (conversation,
    reminder, follow-up). Tap for the whole note and the buttons, tap twice for the conversation. No clock times. */
-function mRow(e,fu,jr){const n=cnt(e.key),o=openFu(e),b=mCmp(e.body),age=o&&e.date<today()?-dDiff(e.date):0,
+function mRow(e,fu,jr){if(PH())return syRow(e);const n=cnt(e.key),o=openFu(e),b=mCmp(e.body),age=o&&e.date<today()?-dDiff(e.date):0,
   tg=(n>1?`<span class="m9cv" title="${n} entries in this conversation">${mI('chat')}${n}</span>`:'')
    +(remOn(e)?`<span class="m9tg am" title="Reminder: ${remWhen(e)}">${mI('xbell')}${remWhen(e)}</span>`:'')
    +(o?(age&&!jr?'':jr?`<span class="m9tg rd m9fg" title="Follow-up open" aria-label="Follow-up open">${mI('flag')}</span>`:`<span class="m9tg ${age?'rd':'bl'}">${mI('flag')}${age?'Follow-up open':'Follow-up'}</span>`):e.fdone?`<span class="m9tg gr">${mI('tick')}Done</span>`:'');
@@ -5211,21 +5211,64 @@ const QLC=[[/wet ?blue/,'#8FB1BF'],[/bronze|bronzo/,'#8A6A43'],[/t\.? ?moro|test
  QWB='#D8CCBA',qHex=n=>{n=String(n||'').toLowerCase();const m=QLC.find(x=>x[0].test(n));return m?m[1]:QWB},
  qTc=v=>String(v||'').toLowerCase().replace(/(^|[\s./&-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b[bcdfghjklmnpqrstvwxz]{2,4}\b/gi,m=>/^(mr|dr|st|ft|mm)$/i.test(m)?m:m.toUpperCase());
 /* The surface follows the article: the words of the article and description choose one of nine leathers in /leather */
-function qKind(t){t=String(t||'').toLowerCase();if(!t.trim())return'';const g=/glaz|polish|burnish|patent|pearl|shin/.test(t)?' gl':'';
+function qKind(t){t=String(t||'').toLowerCase();if(!t.trim())return'';if(/^(smooth|snuffed|milled|buff|print|crunch|goat|hair|suede)( gl)?$/.test(t))return t;const g=/glaz|polish|burnish|patent|pearl|shin/.test(t)?' gl':'';
  return (/suede|nubuck|velour|heel ?-?grip/.test(t)?'suede':/crunch|crumpl|wrinkl|\bflower\b|\bbamboo\b/.test(t)?'crunch':/print|emboss|\blp\b|\bflora\b|\bderby\b/.test(t)?'print':/hair ?cell/.test(t)?'hair':/snuff/.test(t)?'snuffed'
   :/\bgoat|\bkid\b|terracot/.test(t)&&!/mill/.test(t)?'goat':/mill|softy|tumbl|shrunk|gracy|safari/.test(t)?'milled':/\bbuff/.test(t)&&!/burnish/.test(t)?'buff':/cow|calf|sheep|lamb|nappa|lining|upper|drum|\bveg|aniline|crust|garment|buff|smooth|natural|split|cabretta|lepacho|leather upper/.test(t)?'smooth':'')+g}
+/* ---- v115 the story behind a note: which leather, which people, which documents ----
+   His notes name a leather, a tannery or a person far more often than a contract number, so the words are read against the
+   contracts, the contact book and his own search shortcuts (Dasthagir = Jeelani = HJL). Nothing is written into the notes. */
+const syStrip=v=>String(v||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim(),
+ syEs=t=>t.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&'),syRe=(L,f)=>L.length?new RegExp('(^|[^A-Za-z0-9])('+L.slice().sort((a,b)=>b.length-a.length).map(x=>syEs(x).replace(/ /g,'[\\s.-]?')).join('|')+')(?![A-Za-z0-9])',f):null;
+let SYN=null,SYW=null;
+/* every company with the names it goes by: its mark, the telling words of its name, its contact person, his shortcuts */
+function syNames(){const sig=(CB||[]).length+'|'+SALT;if(SYN&&SYN.sig==sig)return SYN;const nk=nkN,
+ GEN=/^(LEATHERS?|COMPANY|TANNER(Y|IES)|TANNING|INDIA|LIMITED|INTERNATIONAL|TRADING|EXPORTS?|SONS|ASSOCIATES|CRAFT|ABDUL|RAHMAN|TEAM|LINKS|URBAN|PRIVATE|MOHAMMED)$/,L=[];
+ (CB||[]).forEach(c=>{const nm=String(c.name||''),mk=String(c.mark||'').trim(),W=new Set();if(mk.length>1)W.add(mk);nm.toUpperCase().split(/[^A-Z0-9]+/).filter(w=>w.length>3&&!GEN.test(w)).forEach(w=>W.add(w));
+  String(c.contact_person||'').toUpperCase().replace(/\b(MR|MRS|MS)\b\.?/g,'').split(/[^A-Z]+/).filter(w=>w.length>3&&!GEN.test(w)).forEach(w=>W.add(w));
+  SALG.forEach(g=>{if(g.some(a=>{const k=nk(a);return k&&(k==nk(mk)||k.length>=5&&nk(nm).includes(k))}))g.forEach(a=>W.add(a))});
+  const A=[...W].map(x=>x.trim()).filter(x=>x.length>1);L.push({k:nk(nm),n:nm,m:mk||nm,lo:syRe(A.filter(x=>x.length>3),'i'),up:syRe([...new Set(A.filter(x=>x.length<=3).map(x=>x.toUpperCase()))],''),A})});
+ return SYN={sig,L}}
+const syWho=t=>new Set(syNames().L.filter(p=>p.lo&&p.lo.test(t)||p.up&&p.up.test(t)).map(p=>p.k));
+/* the words of the trade: colour names and article names used in his contracts, and the usual colours */
+function syWords(){const C=OB.filter(o=>o.k=='contract');if(SYW&&SYW.ob==OB)return SYW;const cn=new Set('BLACK,BROWN,DARK BROWN,BEIGE,TAN,WHITE,GREY,GRAY,RED,NAVY,BLUE,GREEN,TAUPE,CREAM,COGNAC,CAMEL,TOSCANA,BISCUIT,BRONZE,MAKE UP'.split(','));
+ C.forEach(o=>qSplit(o.cl).forEach(c=>{const x=qK(c);if(x.length>2&&!/^(NATURAL|VARIOUS)$/.test(x))cn.add(x=='MAKEUP'?'MAKE UP':x)}));const an=new Set;C.forEach(o=>{const a=qK(o.ar);if(a&&a.length<22)an.add(a)});
+ return SYW={ob:OB,C,col:syRe([...cn],'gi'),art:syRe([...an],'gi')}}
+const syAll=(re,t)=>{const o=[];if(re)for(const m of t.matchAll(re)){const x=qK(m[2]).replace(/[.-]/g,' ').replace(/^MAKEUP$/,'MAKE UP');if(!o.includes(x))o.push(x)}return o},
+ syCols=t=>{const L=syAll(syWords().col,t);if(/natural (colou?r|crust)/i.test(t))L.push('NATURAL');return L},syArts=t=>syAll(syWords().art,t),
+ syKind=t=>{t=t.replace(/burnishable|natural (colou?r|look)|printed look/gi,' ');const k=qKind(t);return qBase(k)!='smooth'||/\b(cow|calf|sheep|lamb|nappa|linings?|drum.?dyed|crust|leather for)\b/i.test(t)?k:''},
+ /* the first leather mentioned counts; goat or cow alone gives way to a finish named later */
+ syKinds=(h,b)=>{const k=syKind(h),g=x=>!x||/^(smooth|goat)/.test(x);if(!g(k))return k;const L=b.split(/[\n;:]|\.\s|\s\d\.\s|,/).map(syKind).filter(Boolean),f=L.find(x=>!g(x));return f||k||L[0]||''},
+ syAni=t=>{const a=new Set();if(/\bgoat|\bkid\b/i.test(t))a.add('g');if(/sheep|lamb/i.test(t))a.add('s');if(/\bbuff/i.test(t))a.add('b');else if(/\bcow|\bcalf|baby calf/i.test(t))a.add('c');return a},
+ syNo=x=>String(x||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+/* contracts named by number: CJV 899, CJV899, or "CJV 899 & 900" */
+function syNos(t){const M=new Map(syWords().C.map(o=>[syNo(o.no),o])),out=[];for(const m of t.matchAll(/\b([A-Z]{2,5})[\s.-]?(\d{2,5})((?:\s*(?:,|&|\/|and)\s*\d{2,5}\b)*)/gi)){[m[2],...(m[3].match(/\d+/g)||[])].forEach(n=>{const o=M.get(syNo(m[1]+n));if(o&&!out.includes(o))out.push(o)})}return out}
+const SYC=new Map();
+/* the leather a text is about: {ar,tx,cl} as on a contract, or null. A contract of the same leather lends its article
+   (so a photo taken for the contract shows here too) and, when the text names no colour, its colour */
+function syLeaf(head,body,party){const key=head+'\u0001'+body+'\u0001'+(party||''),W=syWords();if(SYC.ob!=OB){SYC.clear();SYC.ob=OB}if(SYC.has(key))return SYC.get(key);let r=null;
+ const T=head+' . '+body,N=syNos(T);let cols=syCols(head);if(!cols.length)cols=syCols(body).slice(0,2);const arts=syArts(head).concat(syArts(body)),kind=syKinds(head,body);let ani=syAni(head);if(!ani.size)ani=syAni(body);
+ if(N.length)r={ar:N[0].ar,tx:N[0].tx,cl:cols.length?cols:uq(N.flatMap(o=>qSplit(o.cl)))};
+ else if(cols.length||kind||arts.length){const who=syWho(T);if(party)who.add(nkN(party));const h1=syArts(head);let b=null,bs=0;
+  W.C.forEach(o=>{const c=qSplit(o.cl).map(qK),a=qK(o.ar);let s=0;if(cols.some(x=>c.includes(x)||x=='MAKE UP'&&c.includes('MAKEUP')))s+=3;if(a&&arts.includes(a))s+=h1.includes(a)?3.5:2.5;const ok=qBase(qKind(o.tx));if(kind){if(ok==qBase(kind))s+=2;else if(ok!='smooth'&&qBase(kind)!='smooth')s-=2.5}
+   const oa=[...syAni(o.tx)][0];if(ani.size&&oa&&!ani.has(oa))s-=3;if(who.has(nkN(o.party)))s+=1;if(who.has(nkN(o.buyer)))s+=.8;if(!s)return;if((!kind||qBase(kind)=='smooth')&&cols.some(x=>!/^(BLACK|BROWN|WHITE|TAN)$/.test(x)&&(c.includes(x)||x=='MAKE UP'&&c.includes('MAKEUP'))))s+=1.5;s+=o.d?Date.parse(o.d)/4e13:0;if(s>bs){bs=s;b=o}});
+  if(b&&bs>=4.4)r={ar:b.ar,kd:kind&&qBase(kind)!='smooth'?kind:'',tx:b.tx,cl:cols.length?cols:qSplit(b.cl).slice(0,2)};
+  else if(kind||cols.length)r={ar:'',kd:kind||'smooth',tx:'',cl:cols,gen:1}}
+ SYC.set(key,r);return r}
+const syNote=e=>syLeaf(e.title||'',e.body||'','');
+/* the leather of a document. A letter without an article or colour is read from its description, its notes and the contract it names */
+function qLeaf(o){const d=qDoc(o);if(!d||d.k!='letter'||d.hc)return d;if(d._ob==OB)return d._lf;const r=syLeaf(d.tx||'',d.nt||'',d.party),c=qSplit(d.cl);d._ob=OB;return d._lf=r?{k:'letter',ar:r.ar||d.ar,tx:r.tx||d.tx,kd:r.kd,cl:c.length?c:r.cl,gen:r.gen}:d}
 /* a debit note shows the leather of its contract */
 const qDoc=o=>{if(!o||o.k!='debit')return o;const n=paSplit(String(o.ac||'').replace(/^For contract /,''))[0];return n?OB.find(y=>y.k=='contract'&&IVK(y.no)==n):null},
  qTx=o=>o?o.tx||o.ac||'':'',
  qSplit=c=>uq((c||[]).flatMap(x=>String(x).split(/\s*[\/&+,]\s*/)).map(x=>x.trim()).filter(Boolean));
 /* the colours: the colour lines, or else a colour named in the description */
-function qCols(o){o=qDoc(o);if(!o)return[];const c=qSplit(o.cl);if(c.length)return c.slice(0,6);
+function qCols(o){o=qLeaf(o);if(!o)return[];const c=qSplit(o.cl);if(c.length)return c.slice(0,6);
  return uq(qTx(o).split(/[^A-Za-z.]+/).filter(w=>w.length>2&&!/^(natural|thousand|terracota)$/i.test(w)&&QLC.some(x=>{const m=x[0].exec(w.toLowerCase());return m&&m.index==0&&m[0].length>=w.length-1}))).slice(0,3)}
 const qAc=o=>{const i=String(o.ac||'').lastIndexOf(' · ');return o.k=='debit'?o.ac||'':i<0?qTc(o.ac):qTc(o.ac.slice(0,i))+', '+qTc(o.ac.slice(i+3))};
 /* v114 phone Home. The day and the week, then one list of what needs him now (late or due orders, pending
    steps, buyer replies, emails and invoices to approve), then the day's notes, open follow-ups and the three days before.
    Each entry is shown once. New notes come from the + button, which sits in the same place on every page. */
-const qDue=d=>{const n=dDiff(d);return n<0?[-n+(n==-1?' day late':' days late'),'l']:n==0?['Today','n']:n==1?['Tomorrow','n']:[fmWd(d),'']};
+const qDue=d=>{const n=dDiff(d);return n<0?['Late','l']:n==0?['Today','n']:n==1?['Tomorrow','n']:[fmWd(d),'']};
 let QND=4;
 function qNeeds(){const X=[],row=(a,t,x,w,c,g)=>`<button class="qn" ${a}>${g||''}<span class="qnt"><b>${t}</b>${x?`<small>${x}</small>`:''}</span>${w?`<em class="${c||''}">${w}</em>`:''}</button>`,ic=k=>`<i class="qni">${mI(k)}</i>`,by=id=>{const o=OB.find(x=>x.id==id);return o?qSw(o):ic('pend')};
  const RP=mReplies()?(OUT.inbox||[]).filter(m=>m.kind=='reply'&&!m.is_read):[],who=[...new Set(RP.map(omWho))],ap=mApprove(),ml=MAIL.n||0,
@@ -5248,11 +5291,51 @@ function qFtSync(){const m=$('#mobt'),b=$('#qft');if(m)m.classList.toggle('open'
 /* what a contract or letter needs next, and the facts he looks up most, on top of its page */
 function qGlance(k){if(!PH()||EM||!R||!R.id)return'';if(Object.keys(QSX).length)setTimeout(()=>qsBig($('#sheet')),80);const cu=R.currency||'',pr=v=>cu&&!hasCur(v)?cu+' '+v:v,
   N=PA.loaded?paItems().filter(x=>x.id==R.id&&!x.done):[],q=uq(R.quantity||[]).map(qtyShow).join(', '),dv=k=='letter'?R.due_date:R.delivery_date,
-  tx=[R.article,R.description].filter(Boolean).join(' '),LC=qCols({cl:R.color,tx}),kd=qKind(tx)||'smooth',
+  lo=k=='letter'?qLeaf(OB.find(x=>x.id==R.id)):null,lf=lo&&(lo.cl||[]).length+String(lo.tx||lo.kd||'').length?lo:null,tx=lf?lf.kd||lf.tx||lf.ar||'':[R.article,R.description].filter(Boolean).join(' '),ar=lf?lf.ar||'':R.article||R.description||'',LC=lf?qSplit(lf.cl):qCols({cl:R.color,tx}),
   F=[[k=='letter'?'For':'Buyer',k=='letter'?R.company_name:R.buyer_name],['Supplier',R.supplier_name],['Quantity',q],k=='letter'?null:['Price',uq(R.price||[]).map(pr).join(', ')],dv?[k=='letter'?'Due':'Delivery',fdd(dv)]:null].filter(x=>x&&String(x[1]||'').trim());
  const go={docs:'Invoice',pay:'Payments',cour:k=='letter'?'Tracking':'Invoice'};
- return `<section class="qg">${(k=='contract'?tx:qKind(tx))||LC.length?`<div class="qcard"><h2>${esc(qTc(R.article||R.description||'Leather'))}</h2>${R.article&&R.description?`<p>${esc(qTc(R.description).replace(/\b([FS])\/Cr\b/g,'$1/CR'))}</p>`:''}<div class="qrow">${qFigs(R.article||R.description||'',LC.length?LC:[''],tx)}</div>${Object.keys(QS).length?'':'<p class="qtip">Tap a swatch to correct it or add a photo</p>'}</div>`:''}${N.map(x=>{const d=x.due?qDue(x.due):['',''],to=/debit note/i.test(x.t)?'Debit':go[x.cat]||'';return `<button class="qgn" data-qgo="${to}"><span><small>Next step</small><b>${x.t.replace(/<\/?b>/g,'')}</b></span>${d[0]?`<em class="${d[1]}">${d[0]}</em>`:''}${M9CH}</button>`}).join('')}<dl>${F.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`}
+ return `<section class="qg">${(k=='contract'?tx:lf)||LC.length?`<div class="qcard"><h2>${esc(qTc((k=='letter'&&lf&&lf.gen?R.description:ar)||'Leather'))}</h2>${R.description&&R.article?`<p>${esc(qTc(R.description).replace(/\b([FS])\/Cr\b/g,'$1/CR'))}</p>`:''}<div class="qrow">${qFigs(ar,LC.length?LC:[''],tx)}</div></div>`:''}${N.map(x=>{const d=x.due?qDue(x.due):['',''],to=/debit note/i.test(x.t)?'Debit':go[x.cat]||'';return `<button class="qgn" data-qgo="${to}"><span><small>Next step</small><b>${x.t.replace(/<\/?b>/g,'')}</b></span>${d[0]?`<em class="${d[1]}">${d[0]}</em>`:''}${M9CH}</button>`}).join('')}<dl>${F.map(([l,v])=>`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-qgo]');if(!b||!b.dataset.qgo)return;const t=[...document.querySelectorAll('#dpds .pd')].find(x=>x.textContent.trim().startsWith(b.dataset.qgo));if(t)t.click()});
+/* ---- what happened to the documents: read from the documents themselves, plus the change log (table doc_events) ---- */
+let SY={ok:false,busy:false,at:0,C:[],I:[],D:[],S:[],X:[],K:{},day:{},doc:{},end:{}};
+/* the day he entered it; for old papers entered later, the date on the paper */
+const syD=(made,own)=>{const x=PDAY(made),y=PDAY(own);if(!y)return x;if(!x)return y;return Math.abs(Date.parse(x)-Date.parse(y))<=30*864e5?x:y},
+ syAmt=(v,cu)=>{const n=parseFloat(String(v==null?'':v).replace(/[^0-9.-]/g,''));return isFinite(n)&&n?((cu?cu+' ':'')+n.toLocaleString('en-US',{maximumFractionDigits:0})):''},
+ SYF={status:'Status',price:'Price',quantity:'Quantity',color:'Colours',article:'Article',description:'Description',delivery_date:'Delivery date',delivery_schedule:'Delivery',destination:'Destination',payment_terms:'Payment terms',buyer_name:'Buyer',supplier_name:'Supplier',contract_no:'Number',contract_date:'Date',selection:'Selection',size:'Size',substance:'Substance',currency:'Currency',due_date:'Due date',notes:'Notes',sample_number:'Number',invoice_number:'Number',invoice_date:'Date',invoice_value:'Value',price_adjustment:'Price',debit_note_no:'Number',debit_note_date:'Date',commissioning:'Commission'},
+ syVal=v=>{v=String(v==null?'':v);if(/^\[/.test(v)){try{v=uq(JSON.parse(v)).join(', ')}catch(e){v=v.replace(/[\["\]]/g,'')}}if(/^\d{4}-\d\d-\d\d/.test(v))return fmDm(v.slice(0,10));return syStrip(v)};
+function syBuild(){const byNo={},ev=[];SY.C.forEach(c=>{byNo[IVK(c.contract_no)]=c});SY.end={};
+ const add=(c,d,k,t,s,x)=>{if(!d)return;const o={d,k,t,s:s||'',doc:c.id,no:c.contract_no||c.sample_number||'',...x};ev.push(o);if(!SY.end[c.id]||SY.end[c.id]<d)SY.end[c.id]=d},
+  cu=c=>normCur(c.currency)=='EURO'?'EUR':normCur(c.currency)||'';
+ SY.C.forEach(c=>{add(c,PDAY(c.contract_date)||PDAY(c.created_at),'issued','Contract issued','');const I={};cInsp(c).forEach(i=>{if(i&&i.date)(I[i.date]||(I[i.date]=[])).push(i)});
+  Object.entries(I).forEach(([d,L])=>{const a=L.reduce((n,i)=>n+(parseInt(String(i.accepted||'').replace(/\D/g,''))||0),0);add(c,d,'insp','Inspected',[uq(L.map(i=>qTc(i.color))).join(', '),a?a.toLocaleString('en-US')+' pieces accepted':''].filter(Boolean).join(', '))});
+  cPays(c).forEach(p=>{if(p&&p.date)add(c,p.date,'pay',{Part:'Part payment',Advance:'Advance received',Balance:'Balance received'}[p.type]||'Payment received','',{amt:syAmt(p.amount,cu(c))})});
+  if(c.payment_settled_at)add(c,PDAY(c.payment_settled_at),'pay','Marked settled','')});
+ SY.I.forEach(i=>{const L=(i.contract_numbers||[]).map(n=>byNo[IVK(n)]).filter(Boolean),pf=isPfm(i);L.forEach((c,n)=>{const x={inv:i.id,more:n>0};add(c,syD(i.created_at,i.invoice_date),'inv',pf?'Proforma added':'Invoice added',String(i.invoice_number||'').trim(),{...x,amt:syAmt(i.invoice_value,cu(c))});
+   if(i.shipping_date)add(c,i.shipping_date,'ship',isAwb(i.bill_type)?'Shipped by air':'Shipped by sea',String(i.bill_number||'').trim()?(/^[a-z]*(awb|bl)\b/i.test(String(i.bill_number).trim())?'':isAwb(i.bill_type)?'AWB ':'BL ')+String(i.bill_number).trim():'',x);if(i.delivery_date&&i.delivery_date<=today())add(c,i.delivery_date,'dlv','Goods delivered','',x)})});
+ SY.D.forEach(d=>{let n=0;paSplit(d.contract_no).forEach(k=>{const c=byNo[k];if(c)add(c,syD(d.created_at,nd(d.debit_note_date,d.created_at)),'dn','Debit note added',String(d.debit_note_no||'').trim(),{open:d.id,more:n++>0,amt:syAmt(d.commission_in_rupees,'INR')})})});
+ SY.S.forEach(s=>{const c={id:s.id,sample_number:s.sample_number};add(c,PDAY(s.date)||PDAY(s.created_at),'let','Letter issued',supMark(s.supplier_name));if(s.delivered_at)add(c,PDAY(s.delivered_at),'dlv','Samples delivered',String(s.courier_provider||''))});
+ const cid=new Map(SY.C.map(c=>[c.id,c])),sid=new Map(SY.S.map(c=>[c.id,c])),iid=new Map(SY.I.map(c=>[c.id,c])),did=new Map(SY.D.map(c=>[c.id,c]));
+ SY.X.forEach(x=>{const T={contracts:()=>[cid.get(x.doc)],samples:()=>[sid.get(x.doc)],invoices:()=>((iid.get(x.doc)||{}).contract_numbers||[]).map(n=>byNo[IVK(n)]),debit_notes:()=>paSplit((did.get(x.doc)||{}).contract_no).map(k=>byNo[k])}[x.tbl];if(!T)return;
+  const ch={...x.changes},st=ch.status;delete ch.status;const nm={contracts:'Contract',samples:'Letter',invoices:'Invoice',debit_notes:'Debit note'}[x.tbl];
+  T().filter(Boolean).forEach((c,n)=>{const d=PDAY(x.at);if(st&&st[1]&&(x.tbl=='contracts'||x.tbl=='samples')){const s=String(st[1]);if(!(s=='Inspected'&&ev.some(e=>e.doc==c.id&&e.k=='insp'&&e.d==d)))add(c,d,s=='Cancelled'?'cxl':s=='Completed'?'done':s=='Inspected'?'insp':'chg',nm+' '+s.toLowerCase(),'')}
+   const K=Object.keys(ch).filter(k=>SYF[k]);if(K.length)add(c,d,'chg',nm+' changed',K.length==1&&K[0]!='notes'?SYF[K[0]]+': '+syVal(ch[K[0]][1]).slice(0,60):uq(K.map(k=>SYF[k])).slice(0,4).join(', '),{more:n>0})})});
+ const O={issued:0,let:0,chg:1,insp:2,inv:3,ship:4,dlv:5,pay:6,dn:7,done:8,cxl:8};ev.sort((a,b)=>cmp(a.d,b.d)||O[a.k]-O[b.k]);SY.day={};SY.doc={};ev.forEach(e=>{if(!e.more)(SY.day[e.d]||(SY.day[e.d]=[])).push(e);(SY.doc[e.doc]||(SY.doc[e.doc]=[])).push(e)})}
+async function syLoad(force){if(!uid||!PH()||SY.busy||!force&&SY.ok&&Date.now()-SY.at<3e5)return;SY.busy=true;try{const g=(t,c,n)=>sb.from(t).select(c).limit(n||2000),[c,i,d,s,x,k]=await Promise.all([
+  g('contracts','id,contract_no,contract_date,created_at,status,currency,supplier_name,buyer_name,inspections,payments,payment_settled_at'),g('invoices','id,invoice_number,invoice_date,invoice_value,contract_numbers,bill_type,bill_number,shipping_date,delivery_date,created_at'),
+  g('debit_notes','id,debit_note_no,debit_note_date,contract_no,commission_in_rupees,created_at'),g('samples','id,sample_number,date,created_at,supplier_name,courier_provider,delivered_at'),sb.from('doc_events').select('at,tbl,doc,changes').order('at',{ascending:false}).limit(600),g('story_links','thread,doc,keep')]);
+  if(!c.error)SY.C=c.data||[];if(!i.error)SY.I=i.data||[];if(!d.error)SY.D=d.data||[];if(!s.error)SY.S=s.data||[];SY.X=(!x.error&&x.data||[]).slice().reverse();if(!k.error){SY.K={};(k.data||[]).forEach(r=>(SY.K[r.thread]||(SY.K[r.thread]={}))[r.doc]=!!r.keep)}
+  SY.ok=!c.error;SY.at=Date.now();syBuild();SYT.clear();syPaint()}catch(e){}finally{SY.busy=false}}
+/* the documents behind a conversation. His own choice wins; otherwise a number in the text, or the same people AND the same
+   leather while that contract was running. A different buyer in the text speaks against it. */
+const SYT=new Map();
+function syDocs(key){const hit=SYT.get(key),L=E.filter(e=>e.key==key),sig=L.length+'|'+L.reduce((n,e)=>n+e.title.length+e.body.length,0)+'|'+OB.length+'|'+SY.at;if(hit&&hit.sig==sig)return hit.r;const K=SY.K[key]||{},T=L.map(e=>e.title+' . '+e.body).join('\n'),D=L.map(e=>e.date).sort(),a=D[0]||'',z=D[D.length-1]||'',who=syWho(T),cols=syCols(T),tc=syCols(uq(L.map(e=>e.title)).join(' . ')).filter(x=>!/^(BLACK|BROWN)$/.test(x)),arts=syArts(T),kinds=new Set(L.map(e=>qBase(syKind(e.title+' . '+e.body))).filter(Boolean)),nos=new Set(syNos(T)),
+  C=OB.filter(o=>o.k=='contract'),buyers=new Set(C.map(o=>nkN(o.buyer))),others=[...who].filter(k=>buyers.has(k)),run=o=>!!a&&addD(o.d,-10)<=z&&(isOp(o)||addD(SY.end[o.id]||o.d,21)>=a),R=[];
+ C.forEach(o=>{let s=0;if(nos.has(o))s=20;else if(o.d&&run(o)){const sp=who.has(nkN(o.party)),by=who.has(nkN(o.buyer));if(!sp&&!by)return;const c=qSplit(o.cl).map(qK),sh=cols.filter(x=>c.includes(x));s=(sp?3:0)+(by?2:0)+(sh.some(x=>!/^(BLACK|BROWN)$/.test(x))?3:sh.length?1:0)+(arts.includes(qK(o.ar))?1.5:0)+(kinds.has(qBase(qKind(o.tx)))?1:0);
+   if(tc.length)s+=c.some(x=>tc.includes(x))?2:-3;if(!by&&others.length)s-=3;if(!sp)s-=1.5;if(sp&&C.filter(q=>nkN(q.party)==nkN(o.party)&&q.d&&run(q)).length==1&&!others.some(k=>k!=nkN(o.buyer)))s+=2.6;if(/\bsamples?\b/i.test(L.map(e=>e.title).join(' '))&&!sh.length)s-=2}
+  if(s>=5.5)R.push([s,o])});
+ OB.filter(o=>o.k=='letter'&&o.d&&a&&addD(o.d,-7)<=z&&addD(o.d,30)>=a).forEach(o=>{if(!who.has(nkN(o.party)))return;const f=qLeaf(o);if(!f)return;const c=(f.cl||[]).map(qK),sh=cols.filter(x=>c.includes(x)),k=qBase(qKind(f.tx));const s=3+(sh.some(x=>!/^(BLACK|BROWN)$/.test(x))?3:sh.length?1:0)+(kinds.has(k)&&k!='smooth'?2:kinds.has(k)?.5:0)+(/sampl|swatch|courier/i.test(T)?.6:0);if(s>=6)R.push([s-1,o])});
+ R.sort((p,q)=>q[0]-p[0]||cmp(q[1].d,p[1].d));const top=R.filter((r,i)=>r[0]>=20||i<3&&r[0]>=R[0][0]-1.5).map(r=>r[1]).filter(o=>K[o.id]!==false);Object.keys(K).forEach(i=>{if(K[i]){const o=OB.find(x=>x.id==i);if(o&&!top.includes(o))top.push(o)}});
+ const r=top.slice(0,8);SYT.set(key,{sig,r});return r}
 /* v114 Swatches. He can correct any of them: the colour (used wherever that colour name appears), the surface (used for
    that article) or a photo of the real leather (used for that article in that colour). A photo is cropped, evened out and
    sharpened on the phone; only the small finished swatch is saved, never the photo itself.
@@ -5279,8 +5362,8 @@ const qHexN=(c,a)=>{const k=qK(c);if(!k){const d=QS['d:'+qK(a)];return d&&d.hex|
 function qSeg(a,c,k,st,big){const pk=qPk(a,c),x=QSX[pk];return `<i class="qs1 ${x?'ph '+x:'k-'+(k||'smooth')}"${big&&x?` data-qbig="${esc(pk)}"`:''} style="${x?'':'background-color:'+qHexN(c,a)}${st?';'+st:''}"></i>`}
 function qCut(a,C,k){const n=Math.min(C.length,4);if(n<2)return qSeg(a,C[0]||'',k);const w=100/n;return C.slice(0,4).map((c,i)=>{const l=i?w*i:-40,r=i==n-1?140:w*(i+1)+1;return qSeg(a,c,k,`clip-path:polygon(${l+16}% 0,${r+16}% 0,${r-16}% 100%,${l-16}% 100%)`)}).join('')}
 const qArt=o=>o?o.ar||String(o.ac||'').split(' · ')[0]||'':'';
-function qSw(o){const d=qDoc(o),C=qCols(o),a=qArt(d),k=qKindA(a,qTx(d))||(d&&d.k=='contract'&&qTx(d)?'smooth':'');return k||C.length||QSX[qPk(a,'')]?`<i class="qsw" aria-hidden="true">${qCut(a,C,k)}</i>`:`<i class="qni qnd">${mI('pend')}</i>`}
-function qFigs(a,L,tx){const k=qKindA(a,tx)||'smooth';return L.map(c=>`<button class="qfig" data-qed="${esc(a)}" data-qec="${esc(c)}" data-qet="${esc(tx)}" aria-label="Correct the swatch: ${esc(qTc(a)+' '+qTc(c))}"><i class="qsw">${qSeg(a,c,k,'',1)}</i><span>${esc(qTc(c)||'No colour yet')}</span></button>`).join('')}
+function qSw(o){const d=qLeaf(o),C=qCols(o),a=qArt(d),k=d&&d.kd?qKindD(d):qKindA(a,qTx(d))||(d&&d.k=='contract'&&qTx(d)?'smooth':'');return k||C.length||QSX[qPk(a,'')]?`<i class="qsw" aria-hidden="true">${qCut(a,C,k)}</i>`:`<i class="qni qnd">${mI('pend')}</i>`}
+function qFigs(a,L,tx){const k=qKindA(a,tx)||'smooth';return L.map(c=>`<button class="qfig" data-qed="${esc(a)}" data-qec="${esc(c)}" data-qet="${esc(tx)}" aria-label="Swatch: ${esc(qTc(a)+' '+qTc(c))}"><i class="qsw">${qSeg(a,c,k,'',1)}</i><span>${esc(qTc(c)||'No colour yet')}</span></button>`).join('')}
 function qsBig(r){(r||document).querySelectorAll('[data-qbig]').forEach(e=>{const k=e.dataset.qbig;e.removeAttribute('data-qbig');qsImg(k).then(u=>{if(u&&e.isConnected)e.style.backgroundImage=`url(${u})`})})}
 /* after a change: the lists, Home and the open document take the new swatch */
 function qsPaint(){if(!PH())return;const l=$('#obl');if(l&&tab==3)l.innerHTML=obList(0);if(tab==0||tab==5)hbPaint();const n=$('#mnd');if(n){n._h='';mChipsPaint()}
@@ -5321,7 +5404,7 @@ function qAuto(src){const s=100/Math.max(src.width,src.height),w=Math.max(12,Mat
 const QAR=94/112,QW=480,QH=572;let QE=null,QBK=false;
 const qLay=()=>{let e=$('#qed');if(!e){e=document.createElement('div');e.id='qed';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('data-noswipe','');document.body.appendChild(e)}return e};
 function qShow(h,lab){const e=qLay(),was=e.classList.contains('on');e.innerHTML=h;e.setAttribute('aria-label',lab);e.scrollTop=0;if(!was){e.classList.add('on');B.classList.add('qeo')}}
-function qHide(){const e=$('#qed');if(e){e.classList.remove('on');e.innerHTML=''}B.classList.remove('qeo');QE=null;QBK=false}
+function qHide(){const e=$('#qed');if(e){e.classList.remove('on');e.innerHTML=''}B.classList.remove('qeo');QE=null;QBK=false;QV=null;if(SYPK){const k=SYPK,x=E.find(z=>z.key==k);SYPK='';if(x&&ctx==k)syStory(x.id)}}
 const qPush=()=>{history.pushState({q:1},'')};
 addEventListener('popstate',ev=>{const e=$('#qed');if(!e||!e.classList.contains('on'))return;ev.stopImmediatePropagation();if(QE&&QE.pick){QE.pick=false;qPush();qEdPaint();return}if(QE&&QBK){QE=null;qBook(1)}else qHide()},true);
 const qHead=(t,s)=>`<div class="qeh"><button class="x pbk" data-qx aria-label="Back">${PBK}</button><div><h2>${t}</h2>${s?`<p>${s}</p>`:''}</div></div>`,
@@ -5370,7 +5453,7 @@ function qBookList(){const M={};OB.forEach(o=>{if(o.k=='debit')return;const a=qA
 function qBookHTML(){const L=qBookList();return L.length?L.map(m=>`<section><h3>${esc(qTc(m.a))}</h3><div class="qrow">${qFigs(m.a,m.C,m.tx)}</div></section>`).join(''):'<p class="qe">Your leathers appear here once there is a contract or letter.</p>'}
 function qBook(back){if(!back)qPush();QE=null;QBK=false;qShow(qHead('Swatches','Tap one to correct it or add a photo')+`<div class="qeb qbk">${qBookHTML()}</div>`,'Swatches');qsBig($('#qed'))}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-qed],[data-qbook],[data-qx],[data-qcam],[data-qgal],[data-qh],[data-qk],[data-qgl],[data-qsv],[data-qrm],[data-qauto],[data-qpw],[data-qnp]');if(!t)return;const d=t.dataset;
- if('qed'in d)qOpen(d.qed,d.qec||'',d.qet||'');else if('qbook'in d)qBook();else if('qx'in d||'qnp'in d)history.back();else if('qcam'in d)$('#qf1').click();else if('qgal'in d)$('#qf2').click();
+ if('qed'in d){if(t.closest('.qbk'))qOpen(d.qed,d.qec||'',d.qet||'');else{const F=[...t.parentElement.querySelectorAll('[data-qed]')];qView(d.qed,F.map(x=>x.dataset.qec||''),d.qet||'',F.indexOf(t))}}else if('qbook'in d)qBook();else if('qx'in d||'qnp'in d)history.back();else if('qcam'in d)$('#qf1').click();else if('qgal'in d)$('#qf2').click();
  else if(!QE)return;else if('qh'in d){QE.hex=d.qh;t.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b==t));$('#qkd').innerHTML=qKdHTML();qPrev()}
  else if('qk'in d){QE.kind=d.qk+(qGl(QE.kind)?' gl':'');$('#qkd').innerHTML=qKdHTML();qPrev()}else if('qgl'in d){QE.kind=qBase(QE.kind)+(qGl(QE.kind)?'':' gl');t.setAttribute('aria-pressed',qGl(QE.kind));$('#qkd').innerHTML=qKdHTML();qPrev()}
  else if('qsv'in d)qSave(t);else if('qpw'in d){if(QE.wb){QE.wb=null;qEdPaint()}else{QE.pick=true;qEdPaint()}}
@@ -5380,6 +5463,76 @@ document.addEventListener('input',e=>{const t=e.target;if(!QE||!t.dataset)return
  else if('qr'in t.dataset){QE[t.dataset.qr]=t.value/100;clearTimeout(QE.tm);QE.tm=setTimeout(()=>qDraw(),40)}});
 ['pointerdown','pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,e=>{const b=e.target.closest&&e.target.closest('#qba');if(b&&QE&&QE.src)qDraw(n=='pointerdown')},true));
 qsIndex();
+/* ---- v115 the pages: one note, one event, the storyboard ---- */
+const qKindD=d=>{const o=QS['a:'+qK(d.ar)];return o&&o.kind||d.kd||qKind(d.tx)||'smooth'},qSwL=d=>`<i class="qsw" aria-hidden="true">${qCut(d.ar||'',qSplit(d.cl),qKindD(d))}</i>`;
+/* the leather of a note: from its own words, else from the documents behind its conversation */
+function syLf(e){const r=syNote(e);if(r&&!r.gen)return r;const D=syDocs(e.key);for(const o of D){const f=qLeaf(o);if(!f||f.gen)continue;const c=qSplit(f.cl).map(qK);if(!r||r.cl.length&&r.cl.some(x=>c.includes(x)))return r&&r.cl.length?{...f,cl:r.cl}:f}return r}
+/* no leather: the company the note is about, as a paper tag with its mark or logo */
+function syTag(e){const T=e.title+' . '+e.body;let b=null,at=1e9;syNames().L.forEach(p=>{[p.lo,p.up].forEach(r=>{if(!r)return;const m=r.exec(T);if(m&&m.index<at){at=m.index;b=p}})});if(!b)return'';const c=(CB||[]).find(x=>nkN(x.name)==b.k);
+ return `<i class="sytg" aria-hidden="true">${c&&c.logo&&/^data:image\/|^https:/.test(c.logo)?`<img src="${esc(c.logo)}" alt="">`:`<b${b.m.length>5?' class="s"':''}>${esc(b.m.slice(0,9))}</b>`}</i>`}
+const syPic=e=>{const f=syLf(e);return f?qSwL(f):syTag(e)};
+/* people and colours stand out in the text, so a note can be read at a glance */
+let SYH=null;
+function syTx(t){const n=syNames(),w=syWords();if(!SYH||SYH.a!=n||SYH.b!=w){const A=new Set();n.L.forEach(p=>p.A.forEach(x=>{if(x.length>3||/^[A-Z&]+$/.test(x))A.add(x)}));const lo=[...A].filter(x=>x.length>3),up=[...A].filter(x=>x.length<=3),c=new Set();w.C.forEach(o=>qSplit(o.cl).forEach(x=>{if(x.length>3&&!/^(natural|various|black|brown|dark brown|jet black|snuffed|milled)$/i.test(x))c.add(x)}));SYH={a:n,b:w,r:syRe(lo.concat([...c]),'gi'),u:up.length?new RegExp('(^|[^A-Za-z0-9])((?:'+up.map(syEs).join('|')+')(?:[ -]?\\d{2,5})?)(?![A-Za-z0-9])','g'):null}}
+ const m=(r,s)=>r?s.replace(r,(a,p,x)=>p+'\u0002'+x+'\u0003'):s;return esc(m(SYH.u,m(SYH.r,t)).replace(/\u0002([^\u0002\u0003]*)\u0002/g,'\u0002$1').replace(/\u0003([^\u0002\u0003]*)\u0003/g,'\u0003$1')).replace(/\u0002/g,'<b>').replace(/\u0003/g,'</b>')}
+const syAct=(e,cv)=>{const o=openFu(e),b=(a,ic,l,c)=>`<button class="mxi sxi${c?' '+c:''}" ${a}>${mI(ic)}<span class="sxl">${l}</span></button>`;
+ return `<div class="mxx"><div class="mxa sxa">${cv?'':b(`data-hth="${e.id}"`,'chat','Story')}${o?b(`data-done="${e.id}"`,'tick','Done','pri'):b(`data-fu="${e.id}"`,'xbell','Follow up')}${b(`data-edit="${e.id}"`,'pen','Edit')}${b(`data-del="${e.id}"`,'trash','Delete','rm')}</div></div>`};
+const syMeta=(e,o)=>{const n=cnt(e.key),f=openFu(e);return [f?`<span class="syfu">${mI('flag')}Follow-up</span>`:e.fdone?`<span class="sydn">${mI('tick')}Done</span>`:'',remOn(e)?`<span>${mI('xbell')}${remWhen(e)}</span>`:'',n>1&&!o?`<span>${mI('chat')}${n} notes</span>`:''].join('')};
+/* one note: title, text and, on the right, the leather it is about */
+function syRow(e){const b=mCmp(e.body),p=syPic(e),m=syMeta(e);return `<div class="mli mjr ct mx m9r syr${openFu(e)?' fu':''}${p?' pc':''}" data-mx="${e.id}" data-id="${e.id}" role="button" tabindex="0" aria-expanded="false"><div class="syb"><h3>${esc(e.title)}</h3>${b?`<p class="mjb">${syTx(b)}</p>`:''}${m?`<div class="sym">${m}</div>`:''}</div>${p}${syAct(e)}</div>`}
+/* one thing that happened to a document */
+const SYI={issued:'<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M10 12.5h5M10 16h5"/>',let:'<path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/>',insp:'<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.500M8.7 11.200l1.7 1.7 3-3.2"/>',inv:'<path d="M6 3.500h12v17l-3-1.8-3 1.8-3-1.8-3 1.800z"/><path d="M9.5 8.500h5M9.5 12h5"/>',ship:'<path d="M3.5 15.500h17l-2.2 4H5.700zM6 15.500v-5h12v5M9 10.500V6.500h6v4"/>',air:'<path d="M20 4.500c-1.2-1.2-2.8-.6-3.8.4L13.5 7.6 5.5 5.3 4 6.800l6.5 3.8-3 3-2.5-.4-1.2 1.2 3.5 1.8 1.8 3.5 1.2-1.2-.4-2.5 3-3 3.8 6.5 1.5-1.5-2.3-8 2.7-2.700c1-1 1.6-2.6.4-3.800z"/>',dlv:'<path d="M4 8.5 12 4l8 4.500v8L12 21l-8-4.500z"/><path d="m4.5 8.8 7.5 4.2 7.5-4.200M12 13v7.5"/>',pay:'<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.5 2.5 5-5.3"/>',dn:'<path d="M6 3.500h12v17H6z"/><path d="M9 8h6M9 11.500h6M9 16.500h2.5"/>',chg:'<path d="M5 19h3.500L19 8.5 15.5 5 5 15.500z"/><path d="m13 7.5 3.5 3.5"/>',done:'<path d="m5 12.5 4.5 4.500L19 7.5"/>',cxl:'<circle cx="12" cy="12" r="8.5"/><path d="m9 9 6 6M15 9l-6 6"/>',next:'<path d="M5 12h13M13 6.500l5.5 5.5-5.5 5.5"/>'},
+ syIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SYI[k]||SYI.chg}</svg>`;
+function syEv(v,o){o=o||{};const d=OB.find(x=>x.id==v.doc),f=o.pic&&d?qLeaf(d):null,ic=v.k=='ship'&&/air/.test(v.t)?'air':v.k;
+ return `<button class="sev e-${v.k}" data-orow="${esc(v.open||v.doc)}"><span class="sei">${syIc(ic)}</span>${f?qSwL(f):''}<b>${esc(v.t)}</b>${v.amt?`<strong>${esc(v.amt)}</strong>`:''}${v.s?`<small>${esc(v.s)}</small>`:''}${o.no&&v.no?`<small class="sen">${esc(v.no)}</small>`:''}</button>`}
+const syEvs=(L,o)=>L.length?`<div class="sevs">${L.map(v=>syEv(v,o)).join('')}</div>`:'';
+/* ---- Journal: each day opens with its date, then the notes, then what moved ---- */
+function syDays(){const T=today(),by={};mjIn().forEach(e=>(by[e.date]||(by[e.date]=[])).push(e));Object.keys(SY.day).forEach(d=>{if(d.slice(0,7)==JM&&d<=T&&!by[d])by[d]=[]});return by}
+function syMonth(K){const T=today(),Y=mAdd(T,-1),by=syDays(),D=Object.keys(by).sort().reverse(),pv=K[K.indexOf(JM)+1],pl=(n,w)=>n+' '+w+(n==1?'':'s');
+ if(!D.length)return `<p class="qe" style="margin-top:28px">${K.length?'Nothing written in this month.':'Nothing written yet. Tap + to write your first note.'}</p>`;
+ return `<div class="mjds">${D.map(d=>{const x=new Date(d+'T00:00'),L=by[d].sort((a,b)=>b.t-a.t),V=SY.day[d]||[];
+  return `<section class="mjd syd${d==T?' m9td':''}" data-jd="${d}" aria-label="${fmWdl(d)}"><header class="sydh"><b>${x.getDate()}</b><h2>${d==T?'Today':d==Y?'Yesterday':x.toLocaleDateString('en-GB',{weekday:'long'})}<span>${[L.length?pl(L.length,'note'):'',V.length?pl(V.length,'update'):''].filter(Boolean).join(', ')}</span></h2></header>${L.length?`<div class="ql">${L.map(syRow).join('')}</div>`:''}${syEvs(V,{pic:1,no:1})}</section>`}).join('')}</div>
+ ${pv?`<button class="qmo" data-jm="${pv}" data-jtop>Go to ${jmLab(pv)}</button>`:''}`}
+/* ---- Home: a follow-up is a card of its own, two side by side; it opens its story ---- */
+function syCard(e){const L=E.filter(x=>x.key==e.key).sort((a,b)=>cmp(b.date,a.date)||b.t-a.t),z=L[0]||e,b=mCmp(z.body||e.body),p=syPic(e)||'';
+ return `<button class="syc" data-hth="${e.id}"><span class="syct">${p||`<i class="sytg"><b>${mI('flag')}</b></i>`}<em>${z.date==today()?'Today':fmDm(z.date)}</em></span><b>${esc(e.title)}</b>${b?`<span class="sycx">${syTx(b.replace(/\n/g,' '))}</span>`:''}${remOn(e)||L.length>1?`<span class="sym">${remOn(e)?`<span class="syrm">${mI('xbell')}${remWhen(e)}</span>`:`<span>${mI('chat')}${L.length} notes</span>`}</span>`:''}</button>`}
+/* ---- the storyboard: a conversation told in frames, his notes and what happened to the documents behind it ---- */
+let SYO='new',SYA='';try{SYO=localStorage.getItem('syo')||'new'}catch(e){}
+function syStory(id){const e=E.find(x=>x.id==id);if(!e)return;ctx=e.key;syLoad();const L=E.filter(x=>x.key==e.key).sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t),root=L[0],D=syDocs(e.key),F=L.filter(openFu),nw=SYO!='old',one=D.length<2,lab=e.label||root.title,
+  doc=o=>{const f=qLeaf(o);return `<button class="sydc" data-orow="${o.id}">${qSw(o)}<span><b>${esc(qHd(o))}</b><small>${esc(o.k=='letter'?'Letter '+o.no:o.no)}${o.st?', '+esc(o.st.toLowerCase()):''}</small></span>${M9CH}</button>`},
+  solo=!D.length&&syLf(e),by={},P=PA.loaded?paItems().filter(x=>!x.done&&D.some(o=>o.id==x.id)):[];
+ L.forEach(x=>(by[x.date]||(by[x.date]={n:[],v:[]})).n.push(x));D.forEach(o=>(SY.doc[o.id]||[]).forEach(v=>(by[v.d]||(by[v.d]={n:[],v:[]})).v.push(v)));
+ const days=Object.keys(by).sort();if(nw)days.reverse();
+ const note=x=>{const t=x.title.trim().toLowerCase()==lab.trim().toLowerCase()?'':x.title,b=mCmp(x.body),p=t?syNote(x):null,m=syMeta(x,1);
+   return `<div class="card cvc ct mx syn${x.id==e.id&&L.length>1&&x!==L[L.length-1]?' cur':''}${openFu(x)?' fu':''}" data-id="${x.id}" data-mx="${x.id}" role="button" tabindex="0" aria-expanded="false">${p?qSwL(p):''}${t||!b?`<h3>${esc(t||x.title)}</h3>`:''}${b?`<p>${syTx(b)}</p>`:''}${m?`<div class="sym">${m}</div>`:''}${syAct(x,1)}</div>`},
+  day=d=>{const n=by[d].n.slice(),v=by[d].v.slice();if(nw){n.reverse();v.reverse()}return `<section class="syfr"><h4>${dlf(d)}</h4>${n.map(note).join('')}${syEvs(v,{no:!one})}</section>`},
+  nx=P.length?`<section class="syfr"><h4>Next</h4><div class="sevs">${P.map(x=>`<button class="sev e-next" data-orow="${x.id}"><span class="sei">${syIc('next')}</span><b>${x.t.replace(/<\/?b>/g,'')}</b>${x.due?`<small>${dDiff(x.due)<0?'Late':'Due '+fmWd(x.due)}</small>`:''}</button>`).join('')}</div></section>`:'';
+ open(`<div class="th-h"><div><h2>${esc(lab)}</h2><p>${L.length} ${L.length>1?'notes':'note'}, since ${fmDm(root.date)}</p></div><button class="x" data-close aria-label="Close">✕</button></div><div class="tl2 cv sys">
+ ${D.length?`<div class="sydl">${D.map(doc).join('')}</div>`:solo?`<div class="syso">${qSwL(solo)}</div>`:''}<button class="lnk syad" data-sypick="${e.key}">${D.length?'Change the documents':'Connect a contract or letter'}</button>
+ <div class="syf${F.length?' on':''}"><span>${mI('flag')}<b>${F.length?(F.length>1?F.length+' follow-ups open':'Follow-up open'):L.some(x=>x.fdone)?'Follow-up done':'No follow-up'}</b>${F.some(remOn)?`<small>${remWhen(F.find(remOn))}</small>`:''}</span>${F.length?`<button class="btn" data-sydone="${e.key}">Mark done</button>`:`<button class="btn ghost" data-fu="${L[L.length-1].id}">Follow up</button>`}</div>
+ ${L.length>1||D.length?`<div class="syor"><h3>Story</h3><button class="lnk" data-syord>${nw?'Newest first':'Oldest first'}</button></div>`:''}
+ ${nw?nx:''}${days.map(day).join('')}${nw?'':nx}</div><div class="tc2 cvb"><button class="btn ghost" data-link="${e.id}">Link a note</button><button class="btn" data-addto="${e.key}">Add note</button></div>`,'tall cvs')}
+/* choose the documents behind a conversation */
+let SYPK='';
+function syPick(key,q){SYPK=key;const on=new Set(syDocs(key).map(o=>o.id)),k=(q||'').trim().toLowerCase(),L=OB.filter(o=>o.k!='debit'&&(!k||(o.hay+' '+qHd(o)).toLowerCase().includes(k))).sort((a,b)=>on.has(b.id)-on.has(a.id)||cmp(b.d||'',a.d||'')).slice(0,40),
+  rows=L.map(o=>`<button class="sydc${on.has(o.id)?' on':''}" data-sytog="${o.id}" aria-pressed="${on.has(o.id)}">${qSw(o)}<span><b>${esc(qHd(o))}</b><small>${esc((o.k=='letter'?'Letter ':'')+o.no+', '+supMark(o.party||''))}</small></span><i class="sytk">${on.has(o.id)?mI('tick'):''}</i></button>`).join('')||'<p class="qe">Nothing found. Try a number, a tannery or a colour.</p>';
+ const l=$('#sypl');if(l&&q!=null){l.innerHTML=rows;return}qPush();qShow(qHead('Documents in this story','Tap to add or take out')+`<div class="qeb"><input class="sbox" id="sypq" type="search" placeholder="Number, tannery, article or colour" autocomplete="off"><div id="sypl">${rows}</div></div>`,'Documents in this story')}
+async function syTog(id){const k=SYPK,on=syDocs(k).some(o=>o.id==id),K=SY.K[k]||(SY.K[k]={}),old=K[id];K[id]=!on;SYT.delete(k);syPick(k,($('#sypq')||{}).value||'');const{error}=await sb.from('story_links').upsert({thread:k,doc:id,keep:!on,updated_at:new Date().toISOString()},{onConflict:'thread,doc'});if(error){if(old===undefined)delete K[id];else K[id]=old;SYT.delete(k);syPick(k,($('#sypq')||{}).value||'');toast('Could not save. Check the connection and try again.')}}
+async function syDone(k,b){const L=E.filter(x=>x.key==k&&openFu(x));b.disabled=true;const at=new Date().toISOString();for(const x of L){if(!await upd(x,{follow_up_completed_at:at})){b.disabled=false;return}x.fdone=true}refresh();toast('Follow-up done','Undo',async()=>{for(const x of L)if(await upd(x,{follow_up_completed_at:null}))x.fdone=false;refresh()})}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sypick],[data-sytog],[data-sydone],[data-syord]');if(!t)return;const d=t.dataset;if(d.sypick)syPick(d.sypick);else if(d.sytog)syTog(d.sytog);else if(d.sydone)syDone(d.sydone,t);else{SYO=SYO=='old'?'new':'old';try{localStorage.setItem('syo',SYO)}catch(e){}const x=E.find(z=>z.key==ctx);if(x)syStory(x.id)}});
+document.addEventListener('input',e=>{if(e.target.id=='sypq')syPick(SYPK,e.target.value)});
+/* the pages take new facts without closing a note he has open */
+function syPaint(){if(!PH()||document.querySelector('#view .mx.ex'))return;if(B.classList.contains('so')){const x=ctx&&$('#sheet .sys')&&!document.querySelector('.sys .ex')&&E.find(z=>z.key==ctx);if(x){const b=document.querySelector('.sys'),y=b.scrollTop,s=$('#sheet').scrollTop;syStory(x.id);const n=document.querySelector('.sys');if(n)n.scrollTop=y;$('#sheet').scrollTop=s}return}if(tab==1&&$('#mjl'))mjPaint();else if(tab==0&&$('#mtd')&&!hasQ())mHomePhone(1)}
+/* ---- Orders: the leather is the headline, the number comes last ---- */
+function qHd(o){const f=qLeaf(o);if(o.k=='letter'&&(!f||f.gen||!f.ar)){const t=String(o.hc?o.ac:(o.tx||'')).replace(/ · /g,', ').trim();if(t)return qTc(t.split('\n')[0]).slice(0,90);if(f&&f.cl&&f.cl.length)return f.cl.map(qTc).join(', ');return qTc((o.nt||'').split(/[.,;:-]\s/)[0]).slice(0,70)||'Letter'}
+ if(!f)return o.k=='debit'?'Debit note':qAc(o)||o.no;const c=qSplit(f.cl).slice(0,4).map(qTc);return [qTc(String(f.ar||'').split('\n')[0]).slice(0,60),...c].filter(Boolean).join(', ')||o.no}
+const QSI={Issued:SYI.issued,Inspected:SYI.insp,Completed:SYI.done,Cancelled:'<path d="m7 7 10 10M17 7 7 17"/>'};
+function qSt(o){const s=o.st||'',S=o.k=='contract'?['Issued','Inspected','Completed']:['Issued','Completed'],n=S.indexOf(s);return `<button class="ost qst s-${esc(s)}" data-stm="${o.id}" aria-haspopup="menu" aria-label="Status: ${esc(s||'none')}. Change it"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${QSI[s]||SYI.issued}</svg>${esc(s||'Set')}</span>${s=='Cancelled'?'':`<i>${S.map((x,i)=>`<u${i<=n?' class="on"':''}></u>`).join('')}</i>`}</button>`}
+/* ---- a swatch, large; changing it is done in Settings, Swatches ---- */
+let QV=null;
+function qView(a,L,tx,i){QV={a,L,tx,i};const c=L[i]||'',k=qKindA(a,tx)||'smooth',on=document.querySelector('#qed.on .qvw');if(!on)qPush();QE=null;QBK=false;
+ qShow(qHead(esc(qTc(a)||'Leather'),esc(qTc(c)||'No colour named'))+`<div class="qeb qvw"><i class="qsw qvb">${qSeg(a,c,k,'',1)}</i>${L.length>1?`<div class="qrow">${L.map((x,j)=>`<button class="qfig${j==i?' on':''}" data-qvi="${j}" aria-pressed="${j==i}"><i class="qsw">${qSeg(a,x,k)}</i><span>${esc(qTc(x))}</span></button>`).join('')}</div>`:''}</div><div class="qef"><button class="btn ghost" data-qvc>Change in Settings</button></div>`,'Swatch');qsBig($('#qed'))}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-qvi],[data-qvc]');if(!t||!QV)return;if('qvi'in t.dataset)qView(QV.a,QV.L,QV.tx,+t.dataset.qvi);else{const v=QV,c=v.L[v.i]||'';qBook(1);qOpen(v.a,c,v.tx)}});
 function mHomePhone(f){const v=$('#view');if(!v)return;
  const T=today(),t0=mhD(),iT=t0==T,dt=new Date(t0+'T00:00'),L=E.filter(e=>e.date==t0).sort((a,b)=>b.t-a.t),
   rk=e=>remOn(e)?e.rd+(e.rt||''):'9',FU=iT?tdFU().slice().sort((a,b)=>cmp(rk(a),rk(b))):[],fid=new Set(FU.map(e=>e.id)),
@@ -5393,8 +5546,8 @@ function mHomePhone(f){const v=$('#view');if(!v)return;
  v.innerHTML=`<div class="pane mh q ${f?'':'na'}"><div class="mgr qhd" data-noswipe><h1><button data-mmon="h" aria-label="${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}. Choose a date"><b class="m9n">${dt.getDate()}</b><span>${nm(t0)}<span>${dt.toLocaleDateString('en-GB',oy?{month:'long',year:'numeric'}:{month:'long'})}${M9DN}</span></span></button></h1>${iT?'':'<button class="mtdy" data-mtoday>Today</button>'}<button class="qic" data-mt="2" aria-label="Search">${mI('srch')}</button></div>
  <div class="mwk" id="mwk" data-noswipe>${strip}</div>
  <div class="mdy" id="mdy">${iT?`<div id="mnd">${qNeedsHTML()}</div>`:''}
- ${sec(iT?'Today':t0==mAdd(T,-1)?'Yesterday':nm(t0),L.length||'',L.length?L.map(e=>mRow(e)).join(''):`<p class="qe">${iT?'No notes yet. Tap + to write one.':'Nothing was written on this day.'}</p>`,'mtd')}
- ${RM.length?sec('Reminders',RM.length,RM.map(e=>mRow(e)).join(''),'mrmd'):''}${FU2.length?sec('Follow-ups',FU2.length,FU2.map(mFuLi).join(''),'mfu'):''}${PD}
+ ${sec(iT?'Today':t0==mAdd(T,-1)?'Yesterday':nm(t0),L.length||'',L.length?L.map(e=>mRow(e)).join(''):`<p class="qe">${iT?'No notes yet. Tap + to write one.':'Nothing was written on this day.'}</p>`,'mtd')}${syEvs(SY.day[t0]||[],{pic:1,no:1})}
+ ${RM.length?sec('Reminders',RM.length,RM.map(e=>mRow(e)).join(''),'mrmd'):''}${FU2.length?`<div class="qh"><h2>Follow-ups</h2><span>${FU2.length}</span></div><div class="sycs" id="mfu">${FU2.map(syCard).join('')}</div>`:''}${PD}
  <button class="qmo" data-mt="1">${iT?'Older notes in the Journal':'Open the Journal'}</button></div></div>`;qAddSync()}
 function mHome(f){if(PH())return mHomePhone(f);const v=$('#view'),T=today(),t0=mhD(),iT=t0==T,dt=new Date(t0+'T00:00'),L=E.filter(e=>e.date==t0).sort((a,b)=>b.t-a.t),FU=iT?tdFU():[],
   RM=iT?E.filter(e=>remOn(e)&&e.date!=t0&&!openFu(e)).sort((a,b)=>(a.rd+(a.rt||'')).localeCompare(b.rd+(b.rt||''))):[];
@@ -5459,7 +5612,7 @@ function mjStrip(sm){const w=$('#mjsw'),b=w&&w.querySelector('.m9sb.on');if(!b)r
 function mjBox(){const L=mjIn(),i=JFS.findIndex(x=>x[0]==JF);
  return `<div class="m9st" id="mjst"><i class="m9sp${i<0?' off':''}" style="--mwi:${Math.max(i,0)}"></i>${JFS.map(([k,l,,fn])=>`<button class="m9sc j-${k}${JF==k?' on':''}" data-jf="${k}" aria-pressed="${JF==k}"><b>${L.filter(fn).length}</b><span>${l}</span></button>`).join('')}</div>`}
 /* each day: a heading (Today, Yesterday or the weekday, the date, how many) over a soft panel of its entries, as on Home */
-function mjList(C,K){const T=today(),Y=mAdd(T,-1),by={},f=JFS.find(x=>x[0]==JF);E.forEach(e=>{if(e.date.slice(0,7)==JM&&jfOk(e))(by[e.date]||(by[e.date]=[])).push(e)});
+function mjList(C,K){if(PH())return syMonth(K);const T=today(),Y=mAdd(T,-1),by={},f=JFS.find(x=>x[0]==JF);E.forEach(e=>{if(e.date.slice(0,7)==JM&&jfOk(e))(by[e.date]||(by[e.date]=[])).push(e)});
  const D=Object.keys(by).sort().reverse(),n=D.reduce((a,d)=>a+by[d].length,0),pv=K[K.indexOf(JM)+1];
  if(!n&&!K.length)return `<div class="m9e mje"><b>Nothing written yet</b><span>What you write shows here, day by day.</span><button class="m9new" data-new>${M9PL}New entry</button></div>`;
  if(!n)return `<div class="m9sh"><h2>Nothing here</h2></div><div class="m9l"><div class="m9e"><b>No ${f?f[2].toLowerCase():'entries'} in ${jmLab(JM,1)}</b><span>Tap ${f?f[1]:'the month'} again to see every entry, or pick another month.</span></div></div>`;
@@ -5525,9 +5678,9 @@ function mObTiles(){const P=obq?qParse(obq):null,L=OB.filter(o=>(obType=='all'||
  const od=L.filter(isOver).length,wk=L.filter(isWeek).length,op=L.filter(isOp).length,S=[['Issued','Issued'],['Inspected','Inspected'],['Completed','Completed'],['Week','This week']],i=S.findIndex(x=>x[0]==obSt);
  return `<div class="m9st" id="mobs"><i class="m9sp${i<0?' off':''}" style="--mwi:${Math.max(i,0)}"></i>${S.map(([k,l])=>`<button class="m9sc s-${k}${obSt==k?' on':''}" data-xst="${k}" aria-pressed="${obSt==k}"><b>${obAt?(k=='Week'?wk:n[k]):'–'}</b><span>${l}</span></button>`).join('')}</div>
  <div class="m9sx"><button class="m9fl${obOpen&&!obSt?' on':''}" data-obo aria-pressed="${obOpen&&!obSt}"><i>${PCHK}</i>Open only<b>${obAt?op:'–'}</b></button>${od||obSt=='Overdue'?`<button class="m9fl od${obSt=='Overdue'?' on':''}" data-xst="Overdue" aria-pressed="${obSt=='Overdue'}"><i>${PCHK}</i>Overdue<b>${od}</b></button>`:''}</div>`}
-function mObRow(o,k){const pm=o.party?supMark(o.party):'',bm=o.buyer?supMark(o.buyer):'',who=[pm,bm].filter(Boolean).join(' to '),over=dueSt(o)?dDiff(o.dd):null,
-  due=over==null?'':over<0?[-over+(over==-1?' day':' days')+' late','l']:over<=7?[(o.k=='contract'?'Delivery ':'Due ')+(over==0?'today':over==1?'tomorrow':fmWd(o.dd)),'n']:'';
- return `<div class="mob ct qo t-${o.k}${o.st=='Cancelled'?' can':''}" data-orow="${o.id}" data-id="${o.id}" role="button" tabindex="0">${qSw(o)}<span class="mobt"><b class="mo1">${hl(o.no||'',k)}</b><small class="mo2">${hl(who||'—',k)}</small>${o.ac?`<small class="mo3">${hl(qAc(o),k)}</small>`:''}${due?`<small class="qdu ${due[1]}">${due[0]}</small>`:''}</span>${stBtn(o)}</div>`}
+function mObRow(o,k){const pm=o.party?supMark(o.party):'',bm=o.buyer?supMark(o.buyer):'',who=[pm,bm].filter(Boolean).join(' to '),n=dueSt(o)?dDiff(o.dd):null,
+  due=n==null?'':n<0?['Due '+fmDm(o.dd),'l']:[n==0?'Due today':n==1?'Tomorrow':'Due '+fmDm(o.dd),n<=7?'n':''],num=(o.k=='letter'?'Letter ':o.k=='debit'?'Debit note ':'')+(o.no||'')+(o.k=='debit'&&o.ac?o.ac.replace(/^For contract /,' for '):'');
+ return `<div class="mob ct qo t-${o.k}${o.st=='Cancelled'?' can':''}" data-orow="${o.id}" data-id="${o.id}" role="button" tabindex="0">${qSw(o)}<span class="mobt"><b class="mo1">${hl(qHd(o),k)}</b><small class="mo2">${hl((o.k=='letter'&&who?'To ':'')+(who||'—'),k)}</small><small class="mo3">${hl(num,k)}</small></span><span class="qrt">${qSt(o)}${due?`<small class="${due[1]}">${due[0]}</small>`:''}</span></div>`}
 /* the documents by month, each month a bold heading over a soft panel, as the days are on Home */
 function mObList(f){const A=obRows();if(!A.length)return `<div class="m9l m9lo"><div class="m9e"><b>${obq?'No documents match':'Nothing here'}</b><span>${obq?'Try another word, or a contract, letter or debit note number.':'No documents match these filters. Tap a chosen filter again to clear it.'}</span></div></div>`;
  const L=A.slice(0,MOBN),k=obq||undefined,C={},Y=today().slice(0,4);A.forEach(o=>{const m=(o.d||'').slice(0,7);C[m]=(C[m]||0)+1});let h='',last=null,open=false;
@@ -5556,7 +5709,7 @@ function mMore(f){if(!FIC.mx)FIC.mx='<svg class="fi" viewBox="0 0 28 28"><rect x
   inst=isStandalone()?'':BIP?`<button class="mrow" data-minst><i>${mI('dl')}</i><span>Install the app<small>Opens full screen from your home screen</small></span>${mI('chev')}</button>`:isIOS()?`<button class="mrow" data-mios><i>${mI('share')}</i><span>Add to Home Screen<small>Use it like an app on your iPhone</small></span>${mI('chev')}</button>`:'';
  if(!CB||!COMP)Promise.all([CB?0:loadCB(),COMP?0:loadCO()]).then(()=>{if(tab==6&&innerWidth<900&&$('#view .mm'))render(1)});
  v.innerHTML=`<div class="pane mm ${f?'':'na'}">${mHead('More','','')}
- <div class="mmg">${T('data-ouinb','mx','Mail',mxUn()?mxUn()+' unread':'Inbox, drafts, sent',mxUn())}${T('data-t="4"','buy','Buyers',rp?rp+(rp==1?' reply':' replies'):'LWG and outreach',rp)}${T('data-sv="contacts"','con','Contacts',n?n+' companies':'Phone, email, logo')}${T('data-sv="reports"','rep','Reports','By period')}${T('data-sv="sheets"','ws','Worksheets','Calculations')}${T('data-sv="mail"','ml','Invoice mail',ml?ml+' to approve':'From Gmail',ml)}${T('data-qbook','sw','Swatches','Colours, photos')}${T('data-settings','set','Settings','Company, rules')}</div>
+ <div class="mmg">${T('data-ouinb','mx','Mail',mxUn()?mxUn()+' unread':'Inbox, drafts, sent',mxUn())}${T('data-t="4"','buy','Buyers',rp?rp+(rp==1?' reply':' replies'):'LWG and outreach',rp)}${T('data-sv="contacts"','con','Contacts',n?n+' companies':'Phone, email, logo')}${T('data-sv="reports"','rep','Reports','By period')}${T('data-sv="sheets"','ws','Worksheets','Calculations')}${T('data-sv="mail"','ml','Invoice mail',ml?ml+' to approve':'From Gmail',ml)}${T('data-settings','set','Settings','Company, rules')}</div>
  <div class="mlist">${inst}<button class="mrow red" data-out><i>${mI('out')}</i><span>Log out</span></button></div>
  <p class="mver">Journal · version ${APP_LOG[0][0]}</p></div>`}
 function mNew(){newPicker()}
@@ -5566,7 +5719,7 @@ async function mFuDone(t,id){const e=E.find(x=>x.id==id);if(!e)return;if(await u
 /* swipe left or right to move between the pages in the order of the bar: Journal, Pending, Home, Orders, More (sub pages: swipe right goes back) */
 const MPG=[1,0,5,3,6];let SWP=null;
 const MBAR=$('#mbar');
-const swOk=t=>!B.classList.contains('so')&&!B.classList.contains('kb')&&PH()&&!(t.closest&&t.closest('input,textarea,select,.chs,.mchs,.smenu,[data-noswipe]'))&&!(tab==0&&t.closest&&t.closest('#mbar'))&&!$('#smenu');
+const swOk=t=>!B.classList.contains('so')&&!B.classList.contains('kb')&&PH()&&!(t.closest&&t.closest('input,textarea,select,.chs,.mchs,.smenu,[data-noswipe]'))&&!(t.closest&&t.closest('#mbar')&&(tab==0||barSubs().length))&&!$('#smenu');
 document.addEventListener('touchstart',e=>{SWP=null;if(e.touches.length!=1||!swOk(e.target))return;const p=$('#view').firstElementChild;if(!p)return;SWP={x:e.touches[0].clientX,y:e.touches[0].clientY,p,go:false,dx:0}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!SWP)return;const dx=e.touches[0].clientX-SWP.x,dy=e.touches[0].clientY-SWP.y;
  if(!SWP.go){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){SWP=null;return}if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.5){SWP.go=true;SWP.p.style.transition='none';SWP.p.style.animation='none'}else return}
@@ -5576,15 +5729,26 @@ document.addEventListener('touchend',()=>{const s=SWP;SWP=null;if(!s||!s.go)retu
  if(i==-1){if(dx>0)return mGo(tab==4?6:tab==2&&MSRC==1?1:0,-1);return back()}
  const n=dx<0?i+1:i-1;if(n<0||n>=MPG.length)return back();mGo(MPG[n],dx<0?1:-1)},{passive:true});
 document.addEventListener('touchcancel',()=>{if(SWP&&SWP.go){SWP.p.style.transform='';SWP.p.style.opacity=''}SWP=null},{passive:true});
-/* The bottom bar turns the day; the week strip turns the week. The back gesture brings today back. */
+/* A sideways swipe on the bottom bar moves inside the page: the day on Home, the months in the Journal, the tabs on Pending,
+   Orders and Buyers. On an open document the button bar does the same with its tabs. One swipe is one step; at the end the
+   bar springs back. The week strip turns the week. The back gesture brings today back. */
 function mDayGo(n){return mDay(n)||(n>0&&toast('This is today'))}
+const BSUB={1:'#mjsg [data-jm]',3:'#mseg [data-obt]',4:'.fbmode [data-lmode]',5:'#ppsg [data-ppf]'},
+ barSubs=()=>BSUB[tab]?[...document.querySelectorAll('#view '+BSUB[tab])]:[],
+ dockSubs=()=>EM||AM?[]:[...document.querySelectorAll('#dpds .pd')];
+function subStep(L,n){const i=L.findIndex(b=>/(^| )(on|act)( |$)/.test(b.className)),b=L[i+n];if(i<0||!b)return false;const sel=b.dataset;b.click();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+ setTimeout(()=>{const o=(sel.dgo!=null?dockSubs():barSubs()).find(x=>/(^| )(on|act)( |$)/.test(x.className)),w=o&&o.parentElement;if(w&&w.scrollWidth>w.clientWidth+2)w.scrollTo({left:o.offsetLeft-(w.clientWidth-o.offsetWidth)/2,behavior:RMOT.matches?'auto':'smooth'})},40);return true}
 let DSW=null,DSWT=0;
-MBAR.addEventListener('touchstart',e=>{DSW=(e.touches.length==1&&PH()&&tab==0&&!B.classList.contains('so'))?{x:e.touches[0].clientX,y:e.touches[0].clientY,go:0}:null},{passive:true});
-MBAR.addEventListener('touchmove',e=>{if(!DSW||!e.touches.length)return;const dx=e.touches[0].clientX-DSW.x,dy=e.touches[0].clientY-DSW.y;
- if(Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.3)DSW.go=1;if(DSW.go)DSW.dx=dx},{passive:true});
-MBAR.addEventListener('touchend',()=>{const s=DSW;DSW=null;if(!s||!s.go||Math.abs(s.dx||0)<36)return;DSWT=Date.now();mDayGo(s.dx<0?1:-1)},{passive:true});
-MBAR.addEventListener('click',e=>{if(DSWT&&Date.now()-DSWT<400){DSWT=0;e.stopPropagation();e.preventDefault()}},true);
-MBAR.addEventListener('touchcancel',()=>{DSW=null},{passive:true});
+const dswEnd=s=>{if(s.el){s.el.style.transition='transform .26s cubic-bezier(.2,.8,.2,1)';s.el.style.transform='';setTimeout(()=>{if(!DSW)s.el.style.transition=''},280)}};
+document.addEventListener('touchstart',e=>{DSW=null;if(e.touches.length!=1||!PH()||!e.target.closest)return;const so=B.classList.contains('so'),el=so?e.target.closest('.sheet.det>.tc2'):e.target.closest('#mbar');if(!el||B.classList.contains('qeo')||so&&dockSubs().length<2||!so&&tab!=0&&barSubs().length<2)return;
+ DSW={x:e.touches[0].clientX,y:e.touches[0].clientY,go:0,so,el}},{passive:true});
+document.addEventListener('touchmove',e=>{const s=DSW;if(!s||!e.touches.length)return;const dx=e.touches[0].clientX-s.x,dy=e.touches[0].clientY-s.y;
+ if(!s.go&&Math.abs(dx)>16&&Math.abs(dx)>Math.abs(dy)*1.3)s.go=1;if(s.go){s.dx=dx;s.el.style.transition='none';s.el.style.transform=`translateX(${Math.max(-14,Math.min(14,dx*.12))}px)`}},{passive:true});
+document.addEventListener('touchend',()=>{const s=DSW;DSW=null;if(!s||!s.go)return;dswEnd(s);if(Math.abs(s.dx||0)<36)return;const n=s.dx<0?1:-1;
+ if(s.so)subStep(dockSubs(),n);else if(tab==0)mDayGo(n);else subStep(barSubs(),n);DSWT=Date.now()},{passive:true});
+document.addEventListener('touchcancel',()=>{const s=DSW;DSW=null;if(s&&s.go)dswEnd(s)},{passive:true});
+/* the finger lifting after a swipe is not a tap on what lies under it */
+document.addEventListener('click',e=>{if(!DSWT||Date.now()-DSWT>400)return;DSWT=0;if(e.isTrusted&&e.target.closest&&e.target.closest('#mbar,.sheet.det>.tc2')){e.stopPropagation();e.preventDefault()}},true);
 let WSW=null;
 document.addEventListener('touchstart',e=>{WSW=null;const w=e.target.closest&&e.target.closest('.mh .mwk');if(!w||e.touches.length!=1)return;const tr=w.querySelector('.mwtr');if(!tr)return;
  WSW={x:e.touches[0].clientX,y:e.touches[0].clientY,go:0,dx:0,tr,W:w.clientWidth||1,nx:!!mWkTo(1),pv:!!mWkTo(-1),h:[[0,performance.now()]]}},{passive:true});
@@ -5756,7 +5920,7 @@ function rbPaint(){const al=$('#apl');if(!al)return;const k=hqk(),P=k?qParse(k.t
  set('Emails to approve',k?A.length+(A.length==1?' match':' matches'):A0.length?A0.length+' waiting':'',A0.length?'<button class="wln" data-ouq>Review ›</button>':'');
  al.innerHTML=A.length?A.map(d=>`<button class="apr" data-ouq><span class="pat"><span class="pt1"><b>${esc(d.company||d.to_email||'')}</b></span><small>${esc([d.country,WSTEP[d.step]||d.step].filter(Boolean).join(' · '))}</small></span>${d.language?`<span class="plg" title="${esc(d.language)}">${esc(wLang(d.language))}</span>`:''}</button>`).join(''):k?paEmpty('No emails match','Try another word.'):paEmpty('Nothing to approve','Emails you write from Buyers wait here for your OK before they are sent.')}
 function hbPaint(){paPaint();rbPaint();mChipsPaint();mbarSync()}
-function hbLoad(){paLoad();trkLoad();qsLoad();if((!OUT.loaded||Date.now()-(OUT.at||0)>120000)&&!HOL&&uid){HOL=1;outLoad(OUT.loaded).then(()=>{OUT.at=Date.now();HOL=0;hbPaint()},()=>{HOL=0})}}
+function hbLoad(){paLoad();trkLoad();qsLoad();syLoad();if((!OUT.loaded||Date.now()-(OUT.at||0)>120000)&&!HOL&&uid){HOL=1;outLoad(OUT.loaded).then(()=>{OUT.at=Date.now();HOL=0;hbPaint()},()=>{HOL=0})}}
 async function paTick(k){if(!PA.ok){toast('Could not save the tick. Try again in a moment.');paLoad(true);return}const m=PA.done[k];
  if(m){delete PA.done[k];hbPaint();const{error}=await sb.from('pending_done').delete().eq('key',k);if(error){PA.done[k]=m;hbPaint();toast(error.message)}}
  else{const at=new Date().toISOString();PA.done[k]=at;hbPaint();const{error}=await sb.from('pending_done').upsert({key:k,done_at:at});if(error){delete PA.done[k];hbPaint();toast(error.message)}}}
@@ -5774,7 +5938,7 @@ function ppHTML(L){if(!PA.loaded)return '<div class="m9l m9lsk"><i></i><i></i><i
  let h=`<div class="m9sg" id="ppsg" style="--n:${C.length}"><i class="m9sp" style="--mwi:${ci}"></i>${C.map(([k,l,n])=>`<button class="m9sb${PPF==k?' on':''}${k=='late'?' lt':''}" data-ppf="${k}" aria-pressed="${PPF==k}"><span>${l}</span><b>${n}</b></button>`).join('')}</div><div id="ppb">`;
  const F=L.filter(x=>!PPF||(PPF=='late'?isLate(x):x.cat==PPF));
  if(!F.length)return h+`<div class="m9sh"><h2>${PPF?'Nothing here':'All clear'}</h2></div><div class="m9l"><div class="m9e"><b>${PPF?'Nothing waiting of this kind':'Nothing pending'}</b><span>${PPF?'Tap All to see everything.':'Actions appear here as contracts move from inspection to invoice, shipment, payment and debit note, and when a letter is due.'}</span></div></div></div>`+more;
- const row=x=>{const n=x.due&&!x.done?dDiff(x.due):null,tag=x.done?'':n==null?'':n<0?`<em class="m9tg rd">${-n} day${n==-1?'':'s'} late</em>`:n==0?'<em class="m9tg am">Due today</em>':n==1?'<em class="m9tg am">Due tomorrow</em>':`<em class="m9tg gy">Due ${fmWd(x.due)}</em>`;
+ const row=x=>{const n=x.due&&!x.done?dDiff(x.due):null,tag=x.done?'':n==null?'':n<0?`<em class="m9tg rd">Due ${fmDm(x.due)}</em>`:n==0?'<em class="m9tg am">Due today</em>':n==1?'<em class="m9tg am">Due tomorrow</em>':`<em class="m9tg gy">Due ${fmWd(x.due)}</em>`;
   const sup=x.sup&&!x.t.includes('<b>'+esc(x.sup)+'</b>')?x.sup:'',sub=x.sup?String(x.s||'').split(' · ').filter(p=>p!=x.sup).join(' · '):x.s;
   return `<div class="mpa m9pa${x.done?' dn':''}">${(o=>o?qSw(o):'')(OB.find(o=>o.id==x.id))}<button class="mpat" data-orow="${x.id}"><span class="pt1">${x.t}</span>${sup||sub?`<small>${esc([sup,...String(sub||'').split(' · ')].filter(Boolean).join(', '))}</small>`:''}${tag?`<span class="m9tgs">${tag}</span>`:''}</button>${x.man?`<button class="pdo${x.done?' un':''}" data-patk="${esc(x.key)}">${x.done?'Undo':'Done'}</button>`:''}</div>`};
  ['docs','pay','cour','other'].forEach(k=>{const G=F.filter(x=>!x.done&&x.cat==k);if(G.length)h+=`<div class="m9sh"><h2>${PCATN[k]}</h2><span class="m9q">${G.length}</span></div><div class="m9l">`+G.map(row).join('')+'</div>'});
@@ -6206,7 +6370,7 @@ function close(){wsLeave();B.classList.remove('kb');if(DT&&DT.id=='draft')DRAFT=
 const CVI={cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',plus:'<path d="M12 5v14M5 12h14"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',pen:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>'},
  cvI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${CVI[k]}</svg>`;
 function cvCard(x,i,cur){const o=openFu(x),ph=PH();return `<div class="card cvc${cur?' cur':''}${o?' fu':''}${ph?' ct mx':''}" data-id="${x.id}"${ph?` data-mx="${x.id}" role="button" tabindex="0" aria-expanded="false"`:''} style="--i:${i}"><h3>${esc(x.title)}</h3>${x.body?`<p>${esc(x.body)}</p>`:''}<div class="cvtags">${o?'<span class="mtg fu">Follow-up</span>':x.fdone?'<span class="mtg ok">Follow-up done</span>':''}${remOn(x)?`<span class="mtg rmt">${mI('xbell')}${remWhen(x)}</span>`:''}</div>${ph?mXa(x,1):`<div class="cva"><button data-edit="${x.id}">Edit</button>${o?`<button data-done="${x.id}">Mark done</button>`:`<button data-fu="${x.id}">Follow up</button>`}<button class="rm" data-del="${x.id}">Delete</button></div>`}</div>`}
-function thread(id){const e=E.find(x=>x.id==id);if(!e)return;ctx=e.key;const it=E.filter(x=>x.key==e.key).sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t),root=it[0],lst=it[it.length-1],fo=it.filter(openFu).length,fd=!fo&&it.some(x=>x.fdone);let h='',ld='';
+function thread(id){if(PH())return syStory(id);const e=E.find(x=>x.id==id);if(!e)return;ctx=e.key;const it=E.filter(x=>x.key==e.key).sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t),root=it[0],lst=it[it.length-1],fo=it.filter(openFu).length,fd=!fo&&it.some(x=>x.fdone);let h='',ld='';
  it.forEach((x,i)=>{if(x.date!=ld){ld=x.date;h+=`<div class="cvd"><span>${dlf(x.date)}</span></div>`}h+=cvCard(x,i,x.id==e.id&&it.length>1)});
  const tags=fo?`<span class="mtg fu">${fo>1?fo+' follow-ups open':'Follow-up open'}</span>`:fd?'<span class="mtg ok">Follow-up done</span>':'';
  open(`<div class="th-h"><div><div class="hk">Conversation</div><h2>${esc(e.label)}</h2><p>${it.length} ${it.length>1?'entries':'entry'} · since ${dl(root.date)}</p></div><button class="x" data-close aria-label="Close">✕</button></div><div class="tl2 cv">${fo||fd?`<div class="cvtg">${tags}</div>`:''}<div class="cvl">${h}</div></div><div class="tc2 cvb">${PH()?`<button class="btn ghost" data-link="${e.id}">Link an entry</button><button class="btn" data-addto="${e.key}">Add entry</button>`:`<button class="cvadd" data-addto="${e.key}"><span>Add to this conversation</span><i>${cvI('plus')}</i></button><button class="cvlk" data-link="${e.id}" aria-label="Link an earlier entry" title="Link an earlier entry">${cvI('link')}</button>`}</div>`,'tall cvs');
@@ -6711,6 +6875,7 @@ async function doRestore(file){let o;try{o=JSON.parse(await file.text())}catch(e
  bkSt(bad.length?'Restored '+ok+' records. Problems: '+bad.join(' | '):'Restored '+ok+' records. Reloading…');if(!bad.length)setTimeout(()=>location.reload(),1200)}
 
 const APP_LOG=[
+['115','25 Dec 2026',['Journal: each day opens with a large date, then your notes with the leather they are about, then what moved that day (letters, invoices, shipments, payments, debit notes). The app reads the leather, the people and the contract from your words and your search shortcuts.','Conversations are now a storyboard: your notes together with the contract being issued, changed, inspected, invoiced, shipped, paid and debited. If the wrong contract is shown, tap Change the documents.','Follow-ups on Home are cards that open their story. Buttons under a note now have words and always fit.','Orders: article and colour come first, the number last, and the status has its own colour and progress line. Needs you no longer counts days late.','Letters show the leather named in their text or in the contract they mention.','Tapping a swatch on a contract shows it large. Changing it is in Settings, Leather swatches.','Swipe sideways on the bottom bar to move inside a page: days on Home, months in the Journal, and the tabs on Pending, Orders and Buyers. On an open contract, swipe the button bar to move through its tabs.','The dots under the dates in the week strip are gone.','The computer view has not changed.']],
 ['114','25 Dec 2026',['The phone app has a new look on every page, in the house style of the company website: white and wet blue, large dates and titles, and a cut swatch for every contract, letter and debit note that follows its article and colour (snuffed, milled, buff calf, light print, hand crunched, goat, suede and so on).','Home opens with the big date and the week, then one list called Needs you: late and due orders, pending steps, buyer replies, and emails and invoices to approve. Your notes, follow-ups and the last three days come below.','Every swatch can be corrected: tap it on a contract, or open Swatches in More. Change the colour or the surface, or photograph the real leather. The app crops the photo, evens out the light and brings out the grain, and only the small finished swatch is saved.','Contracts and letters open on a swatch card with one swatch for each colour, then the next step, buyer, supplier, quantity, price and delivery. Addresses are lower down.','The + button is beside the bar on every page: a new document on Orders, a new note everywhere else. On Orders the stage filters are behind the filter button.','Wet blue is the new app colour. You can choose another in Settings, Display. The computer view has not changed.']],
 ['113','21 Dec 2026',['The mobile redesign is scoped back to Home. The approved white Home page keeps its bold Faraz greeting, simple notes and follow-ups, and floating labeled navigation without count badges. Other mobile pages return to their previous design.']],
 ['112','21 Dec 2026',['Mobile pages now share the Home design: white backgrounds, clear bold headings, forest green controls, calmer dividers, and simpler grouped lists. More is rebuilt as a clean list. The floating bottom navigation keeps its five labels and has no count badges. Desktop is unchanged.']],
@@ -7069,7 +7234,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!el||!el.dataset)ret
 async function settings(v){SV=v||'home';SO=true;if(WS.cur&&SV!='ws:'+WS.cur.id)wsLeave();if(SV=='mail'||SV=='mailset')await mailLoad();else if(SV=='notify')await pushLoad();else if(SV=='outreach'){await outLoad(true);await outStatus()}else if(SV=='sheets')await wsLoadAll();else if((SV=='rules'||SV.startsWith('rule:'))&&!PA.loaded)await paLoad();else if(SV.startsWith('ws:')&&!WS.cur&&!await wsLoadCur(SV.slice(3)))return settings('sheets');if(!COMP||!CB)await Promise.all([loadCO(),loadCB(),loadSIG()]);else{loadCO();loadCB();loadSIG()}const sub=SV!='home',c=SV.startsWith('c:')?(CB||[]).find(x=>x.id==SV.slice(2)):null,ce=SV.startsWith('ce:')?(CB||[]).find(x=>x.id==SV.slice(3)):null,desk=innerWidth>=900,title=SV=='mailset'?'Invoice mail setup':desk&&(SV=='contacts'||SV=='cnew'||c||ce)?'Contacts':ce?'Edit contact':SV=='rules'?'Pending actions':SV.startsWith('rule:')?(SV=='rule:new'?'New rule':'Edit rule'):SV=='mail'?'Invoice mail':SV=='outreach'?'Outreach':SV=='sheets'?'Worksheets':SV.startsWith('ws:')&&WS.cur?(WS.cur.title||'Worksheet'):SV=='reports'?'Reports':SV=='order'?'Today page order':SV=='notify'?'Notifications':SV=='display'?'Display':SV=='pw'?'Change password':SV=='alias'?'Search shortcuts':SV=='about'?'Version & updates':SV=='usage'?'Usage & Backup':SV=='company'?'Company Data':SV=='sigs'?'Signatures':SV=='contacts'?'Contacts':SV=='cnew'?'New Contact':c?c.name:'Settings';let body='';
  if(SV=='home'){const R=(sv,ic,t,sub)=>uxRow(`data-sv="${sv}"`,t,sub,{ic}),G=(h,rows)=>`<div class="ux-sg"><div class="ux-gh">${h}</div><div class="ux-list">${rows}</div></div>`;
   const inNav=true;body=`<div class="ux-sgrid">`+G('Business',R('company','home','Company Data','Name, address, email, phone and logo')+(inNav?'':R('contacts','people',`Contacts`,`${(CB||[]).length} contacts, one tap to call or email`))+R('sigs','pen','Signatures',`${getSigs().filter(z=>z.cloud).length?getSigs().filter(z=>z.cloud).length+' saved to cloud · ':''}For contracts, letters and debit notes`))
-  +G('Documents',R('rules','list','Pending actions',`${pRules().filter(r=>r.on!==false).length} rules that write your to-do list`)+(inNav?'':R('reports','chart','Reports','Contracts, debit notes and invoices by period')+R('sheets','grid','Worksheets','Spreadsheet-style calculations')+R('mail','inbox','Invoice mail',MAIL.n?MAIL.n+' waiting for your approval':'Invoices, bills of lading and airway bills from Gmail'))+R('mailset','inbox','Invoice mail setup','Gmail address and who can send invoices'))
+  +G('Documents',`${PH()?uxRow('data-qbook','Leather swatches','Colours, surfaces and photos',{ic:'swat'}):''}`+R('rules','list','Pending actions',`${pRules().filter(r=>r.on!==false).length} rules that write your to-do list`)+(inNav?'':R('reports','chart','Reports','Contracts, debit notes and invoices by period')+R('sheets','grid','Worksheets','Spreadsheet-style calculations')+R('mail','inbox','Invoice mail',MAIL.n?MAIL.n+' waiting for your approval':'Invoices, bills of lading and airway bills from Gmail'))+R('mailset','inbox','Invoice mail setup','Gmail address and who can send invoices'))
   +G('Buyers',R('outreach','send','Outreach','What you supply, signature, mailbox and sending'))
   +G('App',R('notify','bell','Notifications',pushSub())+R('display','sun','Display',`${(FSO.find(o=>o[1]==getFS())||FSO[0])[0]} text · ${PH()?acGet():isDark()?'Dark':'Light'} · overdue colour`)+R('alias','search','Search shortcuts',`${SALG.length?SALG.length+' saved · ':''}Names found together`)+R('pw','lock','Change password','Update your login password')+R('usage','db','Usage & Backup',USG?(USG.ex!==null?USG.ex:USG.est)/DBMAX*100<1?'Under 1% used':Math.round((USG.ex!==null?USG.ex:USG.est)/DBMAX*100)+'% used':'Storage used, back up and restore')+R('about','info',`Version ${APP_LOG[0][0]}`,`Updated ${APP_LOG[0][1]}`))
   +`</div><button class="btn ghost wide ux-out" data-out>Log out</button>`}
@@ -8044,7 +8209,7 @@ html.phx :is(.dhr .phm h1,.phm h1,.phm h2,.th-h h2,.npt){font-family:var(--qd)}
 html.phx .dhr .phm h1{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 html.phx .qo .mo1{font:700 19px/1.15 var(--qd);letter-spacing:-.02em}
 html.phx .mh.q .mwd b,html.phx .m9j .m9k b{font-family:var(--qd);font-weight:700;font-size:19px}
-html.phx .mh.q .mwd i{background:var(--acc);opacity:.45}html.phx .mh.q .mwd.on i{background:#fff;opacity:.9}
+html.phx .mh.q .mwd i{display:none}html.phx .mh.q .mwd.mwd{padding:10px 0 11px}
 /* rows with a swatch */
 html.phx .qn{gap:14px;padding:12px 0;min-height:76px}
 html.phx .qni{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--qk)}html.phx .qni svg{width:23px;height:23px}
@@ -8149,5 +8314,93 @@ html.phx .qpk{flex:1;padding:8px 20px}html.phx .qpk canvas{display:block;width:1
 html.phx .qbk section{margin:0 0 26px}html.phx .qbk h3{margin-top:14px}html.phx .qbk .qrow{margin:10px -20px 0;padding:0 20px}
 html.phx .qeb.qbk .qfig,html.phx .qeb.qbk .qfig .qsw{width:78px}html.phx .qeb.qbk .qfig .qsw{height:93px;--qls:170px}
 @media(prefers-reduced-motion:reduce){html.phx #qed.on{animation:none}}
+/* v115 notes, storyboard, orders */
+html.phx .syr.syr{display:grid;grid-template-columns:minmax(0,1fr);column-gap:16px;align-items:start;padding:16px 0}
+html.phx .syr.pc{grid-template-columns:minmax(0,1fr) auto}
+html.phx .syr>.mxx{grid-column:1/-1}
+html.phx .syb{min-width:0}
+html.phx .syb h3{margin:0;font:700 18.5px/1.25 var(--qd);letter-spacing:-.018em;color:var(--qk);overflow-wrap:anywhere}
+html.phx .m9r .syb p.mjb{margin:5px 0 0;font-size:15.5px;line-height:1.48;color:#47545D;-webkit-line-clamp:3;overflow-wrap:anywhere}
+html.phx .syr p.mjb b,html.phx .syn p b,html.phx .sycx b{font-weight:600;color:var(--qk)}
+html.phx .syr>.qsw{width:54px;height:64px;margin-top:2px}html.phx .syr>.sytg{margin-top:2px}
+html.phx .sytg{flex:none;display:grid;place-items:center;width:54px;height:64px;padding:4px;box-sizing:border-box;border-radius:6px;background:#EAF1F4;color:var(--acc);font-style:normal;overflow:hidden}
+html.phx .sytg b{font:800 15px/1 var(--qd);letter-spacing:-.02em}html.phx .sytg b.s{font-size:10.5px;letter-spacing:0}html.phx .sytg svg{width:22px;height:22px}html.phx .sytg img{max-width:100%;max-height:100%;object-fit:contain}
+html.phx .sym{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:9px;font-size:14px;font-weight:500;line-height:1.35;color:var(--qm)}
+html.phx .sym span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}html.phx .sym svg{width:15px;height:15px;flex:none}
+html.phx .sym .syfu,html.phx .sym .syrm{color:var(--acc);font-weight:600}html.phx .sym .sydn{color:#1B6B45}
+/* the buttons of a note: a word under each icon, equal widths */
+html.phx .sxa.mxa{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:14px 0 2px}
+html.phx .mxi.sxi.sxi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:58px;margin:0;padding:0 2px;border:0;border-radius:14px;background:#EFF4F6;color:var(--qk);box-shadow:none!important}
+html.phx .mxi.sxi svg{width:20px;height:20px}html.phx .sxl{font:500 13px/1.1 var(--f);white-space:nowrap}
+html.phx .mxi.sxi.pri{background:var(--acc);color:#fff}html.phx .mxi.sxi.rm{color:var(--qr);background:#FBEDEC}
+html.phx .mxi.sxi.armd{background:var(--qr);color:#fff}html.phx .mxi.sxi.armd .sxl{display:none}html.phx .mxi.sxi .armq{font:600 13px/1.1 var(--f);color:#fff}
+/* what moved */
+html.phx .sevs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+html.phx .sevs>:last-child:nth-child(odd){grid-column:1/-1}
+html.phx .sev{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:112px;padding:14px;border:0;border-radius:16px;background:#EAF1F4;color:var(--qk);font:inherit;text-align:left;overflow-wrap:anywhere}
+html.phx .sev:active,html.phx .syc:active,html.phx .sydc:active{opacity:.6}
+html.phx .sei{display:block;margin-bottom:auto;padding-bottom:12px;color:var(--acc)}html.phx .sei svg{display:block;width:24px;height:24px}
+html.phx .sev>.qsw{position:absolute;right:12px;top:12px;width:34px;height:40px}
+html.phx .sev>b{font-size:15.5px;font-weight:600;line-height:1.3}html.phx .sev>strong{font:700 19px/1.2 var(--qd);letter-spacing:-.02em;margin-top:1px}
+html.phx .sev>small{margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--qm)}html.phx .sev>.sen{font-weight:600;color:var(--qk)}
+html.phx .sev.e-pay{background:var(--acc);color:#fff}html.phx .sev.e-pay :is(.sei,small){color:#fff}html.phx .sev.e-pay small{opacity:.85}
+html.phx .sev.e-next{background:#fff;box-shadow:inset 0 0 0 1.5px var(--acc);min-height:96px}
+html.phx .sev:is(.e-chg,.e-cxl){background:#F3F4F5}html.phx .sev:is(.e-chg,.e-cxl) .sei{color:var(--qm)}
+/* a single update is one slim line */
+html.phx .sevs>:last-child:nth-child(odd){display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;align-items:center;min-height:0;padding:12px 14px}
+html.phx .sevs>:last-child:nth-child(odd)>*{grid-column:2}
+html.phx .sevs>:last-child:nth-child(odd)>.sei{grid-column:1;grid-row:1/span 4;margin:0;padding:0}
+html.phx .sevs>:last-child:nth-child(odd)>.qsw{position:static;grid-column:3;grid-row:1/span 4;width:40px;height:47px}
+/* Journal */
+html.phx .m9x .mjd.syd{margin:0}
+html.phx .m9x .mjd.syd+.mjd.syd{margin-top:26px;padding-top:28px;border-top:1px solid var(--ql)}html.phx .m9j .mjds{margin-top:26px}
+html.phx .sydh{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+html.phx .sydh>b{font:800 58px/.84 var(--qd);letter-spacing:-.055em;margin-left:-2px;color:var(--qk)}html.phx .m9td .sydh>b{color:var(--acc)}
+html.phx .sydh h2{margin:0;font:700 20px/1.15 var(--qd);letter-spacing:-.02em;color:var(--qk)}html.phx .sydh h2 span{display:block;margin-top:2px;font:400 15px/1.3 var(--f);letter-spacing:0;color:var(--qm)}
+/* follow-ups on Home */
+html.phx .sycs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+html.phx .sycs>:last-child:nth-child(odd){grid-column:1/-1}
+html.phx .syc{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:14px;border:0;border-radius:18px;background:#EFF4F6;color:var(--qk);font:inherit;text-align:left}
+html.phx .syct{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}html.phx .syct em{font-style:normal;font-size:13.5px;color:var(--qm)}
+html.phx .syc .sytg{background:#fff;width:44px;height:52px}
+html.phx .syc>b{font:700 17px/1.22 var(--qd);letter-spacing:-.018em;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+html.phx .sycx{margin-top:5px;font-size:14.5px;line-height:1.42;color:#47545D;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+html.phx .syc .sym{margin-top:auto;padding-top:10px;font-size:13.5px}
+/* storyboard */
+html.phx .sheet .sys.sys{padding:4px 16px calc(var(--dkb,12px) + 100px)}
+html.phx .sydl{display:block}
+html.phx .sydc{display:flex;align-items:center;gap:14px;width:100%;padding:11px 0;border:0;border-bottom:1px solid var(--ql);background:none;color:var(--qk);font:inherit;text-align:left}
+html.phx .sydl .sydc:last-child{border-bottom:0}
+html.phx .sydc>span{flex:1;min-width:0}html.phx .sydc b{display:block;font:700 17.5px/1.25 var(--qd);letter-spacing:-.018em;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}html.phx .sydc small{display:block;margin-top:2px;font-size:14.5px;color:var(--qm)}
+html.phx .sydc>svg{flex:none;width:16px;height:16px;color:#A9B3BA}
+html.phx .sytk{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C6D0D6;color:#fff}html.phx .sydc.on .sytk{background:var(--acc);box-shadow:none}html.phx .sytk svg{width:16px;height:16px;stroke-width:2.6}
+html.phx .syso .qsw{width:78px;height:93px;--qls:170px}
+html.phx .sys .syad.syad{display:inline-block;min-height:40px;margin:0;padding:8px 0;border:0;background:none;font:600 15px/1.3 var(--f);color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+html.phx .syf{display:flex;align-items:center;gap:12px;margin:10px 0 0;padding:10px 10px 10px 16px;border-radius:18px;background:#F1F4F5}
+html.phx .syf.on{background:var(--acct)}
+html.phx .syf>span{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;color:var(--qm)}html.phx .syf.on>span{color:var(--acc)}html.phx .syf>span svg{width:20px;height:20px}
+html.phx .syf b{font-size:15.5px;font-weight:600;line-height:1.3;color:var(--qk)}html.phx .syf small{grid-column:2;font-size:14px;color:var(--qm)}
+html.phx .syf .btn{flex:none;height:44px;min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}
+html.phx .syor{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 0}html.phx .syor h3{margin:0;font:800 24px/1.2 var(--qd);letter-spacing:-.03em;color:var(--qk)}html.phx .syor .lnk.lnk{min-height:40px;margin:0;padding:8px 0;border:0;background:none;font:600 15px/1.3 var(--f);color:var(--acc)}
+html.phx .syfr{margin:20px 0 0}html.phx .syfr h4{margin:0 0 10px;font:700 16px/1.3 var(--qd);letter-spacing:-.01em;color:var(--qk)}
+html.phx .syfr .sevs{margin-top:10px}html.phx .syfr h4+.sevs{margin-top:0}
+html.phx .cv .card.cvc.syn.syn{display:block;margin:0 0 10px;padding:16px;border:1px solid #DCE3E7;border-radius:18px;background:#fff;box-shadow:none;animation:none}html.phx .cv .card.cvc.syn.cur{border-color:var(--acc)}
+html.phx .syn>.qsw{float:right;width:40px;height:47px;margin:0 0 8px 12px}
+html.phx .cv .syn h3{margin:0 0 4px;font:700 18px/1.25 var(--qd);letter-spacing:-.018em;color:var(--qk)}html.phx .cv .syn p{margin:0;font-size:16px;line-height:1.5;color:#2B3942;white-space:pre-line;overflow-wrap:anywhere}
+html.phx .syn>.mxx{clear:both}
+/* Orders */
+html.phx .m9x .m9lo>.mob.qo.qo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:0 14px;padding:15px 0}
+html.phx .qo>.qsw{width:54px;height:64px}html.phx .qo>.qni{width:54px;height:64px;border-radius:6px;background:#F1F4F5}
+html.phx .m9lo .qo .mobt .mo1.mo1{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;margin-top:-1px;font:700 18.5px/1.2 var(--qd);letter-spacing:-.02em;overflow-wrap:anywhere}
+html.phx .qo .mobt small{margin-top:3px;font-size:14.5px;line-height:1.35}html.phx .qo .mobt .mo3{color:var(--qk);font-weight:500;white-space:normal}
+html.phx .qrt{display:flex;flex-direction:column;align-items:flex-end;gap:7px}html.phx .qrt small{font-size:13.5px;font-weight:500;color:var(--qm);white-space:nowrap}html.phx .qrt small.l{color:var(--qr);font-weight:600}html.phx .qrt small.n{color:var(--qk);font-weight:600}
+html.phx .qst.qst.ost{display:block;width:104px;height:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit}
+html.phx .qst>span{display:flex;align-items:center;justify-content:center;gap:5px;height:30px;border-radius:10px;font:600 13.5px/1 var(--f);background:var(--sb);color:var(--sf)}html.phx .qst svg{width:15px;height:15px;flex:none}
+html.phx .qst>i{display:flex;gap:3px;margin-top:5px}html.phx .qst u{flex:1;height:3px;border-radius:2px;background:#E1E7EA}html.phx .qst u.on{background:var(--sf)}
+html.phx .qst{--sb:#E2EEF3;--sf:#1F6283}html.phx .qst.s-Inspected{--sb:#FAEFD8;--sf:#8C5A00}html.phx .qst.s-Completed{--sb:#E0F1E7;--sf:#1B6B45}html.phx .qst.s-Cancelled{--sb:#EEF0F1;--sf:#66727A}
+html.phx .qo.can .mo1{text-decoration:line-through;text-decoration-thickness:1px;color:var(--qm)}
+/* a swatch, large */
+html.phx .qvb.qvb{display:block;width:min(300px,78vw);height:auto;aspect-ratio:94/112;margin:6px auto 0;--qls:440px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 112'%3E%3Cpath d='M0.0 3.4 3.1 0.0 6.3 3.4 9.4 0.0 12.5 3.4 15.7 0.0 18.8 3.4 21.9 0.0 25.1 3.4 28.2 0.0 31.3 3.4 34.5 0.0 37.6 3.4 40.7 0.0 43.9 3.4 47.0 0.0 50.1 3.4 53.3 0.0 56.4 3.4 59.5 0.0 62.7 3.4 65.8 0.0 68.9 3.4 72.1 0.0 75.2 3.4 78.3 0.0 81.5 3.4 84.6 0.0 87.7 3.4 90.9 0.0 94.0 3.4 90.6 6.5 94.0 9.6 90.6 12.7 94.0 15.8 90.6 18.9 94.0 22.0 90.6 25.1 94.0 28.2 90.6 31.2 94.0 34.3 90.6 37.4 94.0 40.5 90.6 43.6 94.0 46.7 90.6 49.8 94.0 52.9 90.6 56.0 94.0 59.1 90.6 62.2 94.0 65.3 90.6 68.4 94.0 71.5 90.6 74.6 94.0 77.7 90.6 80.8 94.0 83.8 90.6 86.9 94.0 90.0 90.6 93.1 94.0 96.2 90.6 99.3 94.0 102.4 90.6 105.5 94.0 108.6 90.9 112.0 87.7 108.6 84.6 112.0 81.5 108.6 78.3 112.0 75.2 108.6 72.1 112.0 68.9 108.6 65.8 112.0 62.7 108.6 59.5 112.0 56.4 108.6 53.3 112.0 50.1 108.6 47.0 112.0 43.9 108.6 40.7 112.0 37.6 108.6 34.5 112.0 31.3 108.6 28.2 112.0 25.1 108.6 21.9 112.0 18.8 108.6 15.7 112.0 12.5 108.6 9.4 112.0 6.3 108.6 3.1 112.0 0.0 108.6 3.4 105.5 0.0 102.4 3.4 99.3 0.0 96.2 3.4 93.1 0.0 90.0 3.4 86.9 0.0 83.8 3.4 80.8 0.0 77.7 3.4 74.6 0.0 71.5 3.4 68.4 0.0 65.3 3.4 62.2 0.0 59.1 3.4 56.0 0.0 52.9 3.4 49.8 0.0 46.7 3.4 43.6 0.0 40.5 3.4 37.4 0.0 34.3 3.4 31.2 0.0 28.2 3.4 25.1 0.0 22.0 3.4 18.9 0.0 15.8 3.4 12.7 0.0 9.6 3.4 6.5z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 94 112'%3E%3Cpath d='M0.0 3.4 3.1 0.0 6.3 3.4 9.4 0.0 12.5 3.4 15.7 0.0 18.8 3.4 21.9 0.0 25.1 3.4 28.2 0.0 31.3 3.4 34.5 0.0 37.6 3.4 40.7 0.0 43.9 3.4 47.0 0.0 50.1 3.4 53.3 0.0 56.4 3.4 59.5 0.0 62.7 3.4 65.8 0.0 68.9 3.4 72.1 0.0 75.2 3.4 78.3 0.0 81.5 3.4 84.6 0.0 87.7 3.4 90.9 0.0 94.0 3.4 90.6 6.5 94.0 9.6 90.6 12.7 94.0 15.8 90.6 18.9 94.0 22.0 90.6 25.1 94.0 28.2 90.6 31.2 94.0 34.3 90.6 37.4 94.0 40.5 90.6 43.6 94.0 46.7 90.6 49.8 94.0 52.9 90.6 56.0 94.0 59.1 90.6 62.2 94.0 65.3 90.6 68.4 94.0 71.5 90.6 74.6 94.0 77.7 90.6 80.8 94.0 83.8 90.6 86.9 94.0 90.0 90.6 93.1 94.0 96.2 90.6 99.3 94.0 102.4 90.6 105.5 94.0 108.6 90.9 112.0 87.7 108.6 84.6 112.0 81.5 108.6 78.3 112.0 75.2 108.6 72.1 112.0 68.9 108.6 65.8 112.0 62.7 108.6 59.5 112.0 56.4 108.6 53.3 112.0 50.1 108.6 47.0 112.0 43.9 108.6 40.7 112.0 37.6 108.6 34.5 112.0 31.3 108.6 28.2 112.0 25.1 108.6 21.9 112.0 18.8 108.6 15.7 112.0 12.5 108.6 9.4 112.0 6.3 108.6 3.1 112.0 0.0 108.6 3.4 105.5 0.0 102.4 3.4 99.3 0.0 96.2 3.4 93.1 0.0 90.0 3.4 86.9 0.0 83.8 3.4 80.8 0.0 77.7 3.4 74.6 0.0 71.5 3.4 68.4 0.0 65.3 3.4 62.2 0.0 59.1 3.4 56.0 0.0 52.9 3.4 49.8 0.0 46.7 3.4 43.6 0.0 40.5 3.4 37.4 0.0 34.3 3.4 31.2 0.0 28.2 3.4 25.1 0.0 22.0 3.4 18.9 0.0 15.8 3.4 12.7 0.0 9.6 3.4 6.5z'/%3E%3C/svg%3E")}
+html.phx .qvw .qrow{justify-content:center;flex-wrap:wrap;margin-top:22px}html.phx .qvw .qrow .qfig,html.phx .qvw .qrow .qfig .qsw{width:62px}html.phx .qvw .qrow .qfig .qsw{height:74px;--qls:140px}html.phx .qvw .qfig.on span{font-weight:700;color:var(--acc)}
 </style>
 </body></html>
