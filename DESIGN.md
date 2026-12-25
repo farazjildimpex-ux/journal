@@ -851,3 +851,16 @@ Automatic. Nothing opens until you choose it, so opening the page never marks ma
 - Keep the approved phone Home style: white canvas, bold Faraz greeting, date-first header, untimed notes, follow-up list, and compact Add note button.
 - Keep the floating labeled bottom navigation and remove its count badges.
 - Restore all other mobile pages to their previous styling and More layout. Desktop remains unchanged.
+
+## v114: the house look (phone)
+
+The phone app belongs to the same house as the company website. `<style id="quiet">` (structure) and `<style id="house">` (look) sit last in app.html and speak for every phone page. The computer view is untouched.
+
+- **Leather is the signature, and it must match the article.** Every contract, letter and debit note is shown by a cut swatch with a pinked edge. `qKind` reads the article and description and picks the surface (nine tiles in `leather/`: smooth, snuffed, milled, buff, print, crunch, goat, hair, suede, plus a gloss for glazed, polished and burnished). `qCols` and `qHex` read the colour. An unknown colour name shows as undyed leather; a document with no article and no colour shows an icon, never a made-up swatch. A debit note takes the leather of its contract. A contract or letter opens on a swatch card (`.qcard`), one swatch for each colour.
+- **Every swatch can be corrected by hand** (`#qed`, table `leather_swatches`). A colour applies to that colour name everywhere, a surface to that article, a photo to that article in that colour; a photo also teaches the colour of its name. `qDevelop` finishes a photo: divides out the light, smooths colour noise, steadies the grain, optional white point from a sheet of paper. Only the finished swatch is stored (480 x 572 and a small one, capped in the table). Articles that say milled always use the milled surface.
+- **White and wet blue.** The app colour is the website's wet blue, deepened to read well (#1F6283); a colour chosen in Settings still applies. Strong colour comes from leather. Red means late and nothing else.
+- **Type.** Bricolage Grotesque for dates, titles, document numbers and article names. Instrument Sans for everything else. Both are served from `fonts/` and kept offline by sw.js.
+- **No boxes.** Lists are rows with a hairline. No icon tiles, tinted panels, shadows or pills around tags. Tabs are words with a line under the chosen one.
+- **Home** shows the big date, the week, "Needs you" (`qNeeds`: one list, most urgent first, each thing once), then notes, reminders, follow-ups and three past days.
+- **The + button** sits beside the bar, in the same place on every page (`qAddSync`): a new document on Orders, a new note elsewhere, for the day on screen.
+- Dead ends, tried and dropped: green or sage themes, a black bar and black buttons, one grain for every article, serif titles, a greeting, dots or counts on the bar, a coloured icon for each kind of thing.

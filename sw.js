@@ -1,5 +1,5 @@
-const CACHE='journal-shell-v163';
-const SHELL=['./app.html','./icons/icon-192.png','./icons/icon-512.png','./icons/badge-96.png','./icons/blank-96.png'];
+const CACHE='journal-shell-v164';
+const SHELL=['./app.html','./icons/icon-192.png','./icons/icon-512.png','./icons/badge-96.png','./icons/blank-96.png','./fonts/bricolage.woff2','./fonts/instrument.woff2','./leather/milled.webp','./leather/buff.webp','./leather/print.webp','./leather/crunch.webp','./leather/smooth.webp','./leather/snuffed.webp','./leather/goat.webp','./leather/hair.webp','./leather/suede.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x!=='journal-cdn-v1').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
